@@ -38,5 +38,5 @@ CheckOptions:
    
 
 WarningsAsErrors: "*"
-HeaderFilterRegex: "(include[\\\/]aoc22)|(include[\\\/]aoc23)|(include[\\\/]aoc24)|(include[\\\/]aoc25)|(inputs.hpp)|(parsing.hpp)"
+HeaderFilterRegex: "(include[\\\/]aoc22)|(include[\\\/]aoc23)|(include[\\\/]aoc24)|(include[\\\/]aoc25)|(include[\\\/]aoc26)|(inputs.hpp)|(parsing.hpp)"
 ExcludeHeaderFilterRegex: "xutility"

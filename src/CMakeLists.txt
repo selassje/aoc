@@ -69,6 +69,7 @@ configure_sources(22)
 configure_sources(23)
 configure_sources(24)
 configure_sources(25)
+configure_sources(26)
 
 target_include_directories(aoc PUBLIC ${INCLUDE})
 

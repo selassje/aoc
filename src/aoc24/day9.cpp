@@ -32,7 +32,11 @@ getDiskMap(Input input)
   DiskMap map{};
   std::size_t id = 0;
   for (std::size_t i = 0; i < input.size(); ++i) {
-    const auto size = static_cast<std::size_t>(input.at(i));
+    // std::span has no standard bounds-checked accessor (.at() is a
+    // non-standard libstdc++/libc++ extension, absent from MSVC's STL);
+    // i < input.size() is guaranteed by the loop condition above.
+    // NOLINTNEXTLINE(cppcoreguidelines-pro-bounds-avoid-unchecked-container-access)
+    const auto size = static_cast<std::size_t>(input[i]);
     if (size != 0) {
       if (i % 2 == 0) {
         map.emplace_back(File{ id, size });

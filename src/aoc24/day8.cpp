@@ -84,13 +84,13 @@ getAntiNodes(Point p1, Point p2, Size size)
 Result
 solve(const Input& input)
 {
-  const Size size = { input.size(), input[0].size() };
+  const Size size = { input.size(), input.at(0).size() };
 
   std::map<unsigned char, Points> antennas{};
 
   for (std::size_t y = 0; y < size.height; ++y) {
     for (std::size_t x = 0; x < size.width; ++x) {
-      const auto value = input[y][x];
+      const auto value = input.at(y).at(x);
       if (value != '.') {
         antennas[value].insert(
           { static_cast<std::uint32_t>(x), static_cast<std::uint32_t>(y) });

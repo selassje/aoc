@@ -4,6 +4,7 @@
 #include <algorithm>
 #include <cstddef>
 #include <numeric>
+#include <string>
 #include <string_view>
 
 namespace aoc23::day8 {
@@ -21,7 +22,7 @@ stepsTo(const Node& startNode, const Input& input, F cond)
 
   auto node = startNode;
   while (!cond(node.id)) {
-    if (input.directions[directionsIndex] == Direction::Left) {
+    if (input.directions.at(directionsIndex) == Direction::Left) {
       node = findNode(node.left);
     } else {
       node = findNode(node.right);
@@ -42,11 +43,10 @@ solve(const Input& input)
       part1 = stepsTo(
         node, input, [](const std::string_view id) { return id == "ZZZ"; });
     }
-    if (node.id[2] == 'A') {
-      part2 =
-        std::lcm(part2, stepsTo(node, input, [](const std::string_view id) {
-                   return id[2] == 'Z';
-                 }));
+    if (node.id.at(2) == 'A') {
+      part2 = std::lcm(part2, stepsTo(node, input, [](const std::string& id) {
+                         return id.at(2) == 'Z';
+                       }));
     }
   }
   return { part1, part2 };

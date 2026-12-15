@@ -19,10 +19,10 @@ readInput(std::string_view path)
   while (const auto& line = fileReader.readLine()) {
     Connection conn{};
     auto rawStrings = inputs::parseStringDynamic<std::string>(*line);
-    rawStrings[0].erase(rawStrings[0].size() - 1, 1);
-    conn.input = rawStrings[0];
+    rawStrings.at(0).erase(rawStrings.at(0).size() - 1, 1);
+    conn.input = rawStrings.at(0);
     for (std::size_t i = 1; i < rawStrings.size(); ++i) {
-      conn.outputs.push_back(rawStrings[i]);
+      conn.outputs.push_back(rawStrings.at(i));
     }
     input.push_back(conn);
   }

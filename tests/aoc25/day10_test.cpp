@@ -30,9 +30,13 @@ readInput(std::string_view path)
 
     std::regex_match(*line, match, regex);
 
+    // NOLINTBEGIN(cppcoreguidelines-pro-bounds-avoid-unchecked-container-access)
+    // std::smatch has no bounds-checked alternative to operator[]; groups
+    // 1-3 are guaranteed present by the regex's own structure.
     const std::string lightsStr = match[1];
     const std::string buttonsStr = match[2];
     std::string joltagesStr = match[3];
+    // NOLINTEND(cppcoreguidelines-pro-bounds-avoid-unchecked-container-access)
 
     Lights lights;
     for (const char c : lightsStr) {
@@ -50,6 +54,7 @@ readInput(std::string_view path)
     auto end = std::sregex_iterator();
 
     for (auto it = begin; it != end; ++it) {
+      // NOLINTNEXTLINE(cppcoreguidelines-pro-bounds-avoid-unchecked-container-access)
       std::string content = (*it)[1];
       std::ranges::replace(content, ',', ' ');
       const auto wiring = inputs::parseStringDynamic<std::uint64_t>(content);

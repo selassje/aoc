@@ -42,19 +42,19 @@ readInput(const std::string_view path)
     Record record{};
     std::istringstream iss{ line };
     split(iss);
-    if (words[0] == commandPrefix) {
-      if (words[1] == lsCommand) {
+    if (words.at(0) == commandPrefix) {
+      if (words.at(1) == lsCommand) {
         record = aoc22::day7::List{};
-      } else if (words[1] == cdCommand) {
-        record = aoc22::day7::ChangeDirectory{ .directory = words[2] };
+      } else if (words.at(1) == cdCommand) {
+        record = aoc22::day7::ChangeDirectory{ .directory = words.at(2) };
       } else {
         std::abort();
       }
-    } else if (words[0] == directoryPrefix) {
-      record = aoc22::day7::Directory{ .name = words[1] };
+    } else if (words.at(0) == directoryPrefix) {
+      record = aoc22::day7::Directory{ .name = words.at(1) };
     } else {
-      record =
-        aoc22::day7::File{ .name = words[1], .size = std::stoull(words[0]) };
+      record = aoc22::day7::File{ .name = words.at(1),
+                                  .size = std::stoull(words.at(0)) };
     }
     input.push_back(record);
   }

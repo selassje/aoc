@@ -52,11 +52,12 @@ readInput(const std::string_view path)
     if (!line.empty()) {
       Node node{};
       const auto splitStrs = split(line, '=');
-      const auto id = splitStrs[0].substr(0, splitStrs[0].size() - 1);
-      const auto dirsStr = splitStrs[1].substr(1, splitStrs[1].size() - 1);
+      const auto id = splitStrs.at(0).substr(0, splitStrs.at(0).size() - 1);
+      const auto dirsStr =
+        splitStrs.at(1).substr(1, splitStrs.at(1).size() - 1);
       const auto dirs = split(dirsStr, ',');
-      const auto left = dirs[0].substr(1);
-      const auto right = dirs[1].substr(1, dirs[0].size() - 1);
+      const auto left = dirs.at(0).substr(1);
+      const auto right = dirs.at(1).substr(1, dirs.at(0).size() - 1);
 
       node.id = id;
       node.left = left;

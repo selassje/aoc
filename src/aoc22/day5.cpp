@@ -15,23 +15,23 @@ solve(const Input& input)
 
   auto performMove = [&stacksPart1](const Move& m) {
     for (auto i = 0UL; i < m.quantity; ++i) {
-      auto crate = stacksPart1[m.from - 1].top();
-      stacksPart1[m.from - 1].pop();
-      stacksPart1[m.to - 1].push(crate);
+      auto crate = stacksPart1.at(m.from - 1).top();
+      stacksPart1.at(m.from - 1).pop();
+      stacksPart1.at(m.to - 1).push(crate);
     }
   };
 
   auto performMoveOrderKept = [&stacksPart2](const Move& m) {
     std::vector<char> toBeMoved{};
     for (auto i = 0UL; i < m.quantity; ++i) {
-      auto crate = stacksPart2[m.from - 1].top();
-      stacksPart2[m.from - 1].pop();
+      auto crate = stacksPart2.at(m.from - 1).top();
+      stacksPart2.at(m.from - 1).pop();
       toBeMoved.push_back(crate);
     }
 
     std::ranges::reverse(toBeMoved);
     for (const auto& crate : toBeMoved) {
-      stacksPart2[m.to - 1].push(crate);
+      stacksPart2.at(m.to - 1).push(crate);
     }
   };
 

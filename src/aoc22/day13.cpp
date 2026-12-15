@@ -27,22 +27,22 @@ namespace {
 Packet
 parse(std::string_view packet)
 {
-  if (packet[0] == '[') {
+  if (packet.at(0) == '[') {
     auto listPtr = std::make_unique<List>();
     std::size_t nextSubpacketStart = 0;
     std::size_t level = 0;
 
     for (std::size_t i = 1; i < packet.size(); ++i) {
-      if ((packet[i] == ',' || i == packet.size() - 1) && level == 0) {
+      if ((packet.at(i) == ',' || i == packet.size() - 1) && level == 0) {
         if (const auto subPacket =
               packet.substr(nextSubpacketStart + 1, i - nextSubpacketStart - 1);
             !subPacket.empty()) {
           listPtr->packets.push_back(parse(subPacket));
         }
         nextSubpacketStart = i;
-      } else if (packet[i] == '[') {
+      } else if (packet.at(i) == '[') {
         ++level;
-      } else if (packet[i] == ']') {
+      } else if (packet.at(i) == ']') {
         --level;
       }
     }
@@ -85,7 +85,7 @@ compare(const Packet& left, const Packet& right)
       std::min(leftList->packets.size(), rightList->packets.size());
     for (std::size_t i = 0; i < minSize; ++i) {
       const auto cmprResult =
-        compare(leftList->packets[i], rightList->packets[i]);
+        compare(leftList->packets.at(i), rightList->packets.at(i));
       if (cmprResult != Equal) {
         result = cmprResult;
         break;
@@ -121,7 +121,7 @@ solve(const Input& input)
   packets.emplace_back(parse(divider1));
   packets.emplace_back(parse(divider2));
   for (std::size_t i = 0; i < input.size(); ++i) {
-    const auto& [first, second] = input[i];
+    const auto& [first, second] = input.at(i);
     auto firstParsed = parse(first);
     auto secondParsed = parse(second);
     if (compare(firstParsed, secondParsed) == Lesser) {

@@ -81,7 +81,7 @@ outer:
   return ranges;
 }
 }
-template<typename std::int32_t Y, typename std::int32_t B>
+template<std::int32_t Y, std::int32_t B>
 Result
 solve(const Input& input) // NOLINT
 {
@@ -105,13 +105,14 @@ solve(const Input& input) // NOLINT
     const auto nonBeaconRanges = getNonBeaconRanges(input, y);
     for (std::size_t i = 0; i < nonBeaconRanges.size(); ++i) {
       if (y == Y) {
-        part1 += nonBeaconRanges[i].length() - beaconCountAtY.at(y);
+        part1 += nonBeaconRanges.at(i).length() - beaconCountAtY.at(y);
         part1Found = true;
       }
-      if (i > 0 && nonBeaconRanges[i].start - nonBeaconRanges[i - 1].end == 2) {
+      if (i > 0 &&
+          nonBeaconRanges.at(i).start - nonBeaconRanges.at(i - 1).end == 2) {
         static constexpr std::size_t freqMultiplier = 4000000;
         part2 = static_cast<std::size_t>(y) +
-                (static_cast<std::size_t>(nonBeaconRanges[i - 1].end + 1) *
+                (static_cast<std::size_t>(nonBeaconRanges.at(i - 1).end + 1) *
                  freqMultiplier);
         part2Found = true;
       }

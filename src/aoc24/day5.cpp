@@ -23,12 +23,12 @@ bool
 isPageInOrder(std::size_t pageIndex, const Update& update, const Orders& orders)
 {
   for (std::size_t i = 0; i < pageIndex; ++i) {
-    if (!arePagesInOrder(update[i], update[pageIndex], orders)) {
+    if (!arePagesInOrder(update.at(i), update.at(pageIndex), orders)) {
       return false;
     }
   }
   for (std::size_t i = pageIndex + 1; i < update.size(); ++i) {
-    if (!arePagesInOrder(update[pageIndex], update[i], orders)) {
+    if (!arePagesInOrder(update.at(pageIndex), update.at(i), orders)) {
       return false;
     }
   }
@@ -62,7 +62,7 @@ getOutOfOrderPageIndexes(const Update& update, const Orders& orders)
 std::size_t
 getMiddlePage(const Update& update)
 {
-  return update[update.size() / 2];
+  return update.at(update.size() / 2);
 }
 
 Update
@@ -72,8 +72,8 @@ correctUpdate(const Update& update, const Orders& orders)
   const auto outOfOrderIndexes = getOutOfOrderPageIndexes(update, orders);
   Update outOfOrderPages{};
   for (const auto i : outOfOrderIndexes) {
-    outOfOrderPages.push_back(update[i]);
-    std::erase(correctedUpdate, update[i]);
+    outOfOrderPages.push_back(update.at(i));
+    std::erase(correctedUpdate, update.at(i));
   }
 
   for (const auto& page : outOfOrderPages) {

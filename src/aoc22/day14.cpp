@@ -8,6 +8,8 @@
 
 namespace aoc22::day14 {
 
+namespace {
+
 struct Line
 {
   Point start{};
@@ -17,7 +19,7 @@ struct Line
 };
 
 using Lines = std::vector<Line>;
-namespace {
+
 bool
 isPointOnLine(const Point& point, const Line& line)
 {
@@ -54,11 +56,11 @@ Result
 solve(const Input& input)
 {
   Lines lines{};
-  std::size_t maxY = input[0][0].y;
+  std::size_t maxY = input.at(0).at(0).y;
   for (const auto& path : input) {
     for (std::size_t i = 1; i < path.size(); ++i) {
-      maxY = std::max(maxY, path[i].y);
-      lines.emplace_back(path[i - 1], path[i]);
+      maxY = std::max(maxY, path.at(i).y);
+      lines.emplace_back(path.at(i - 1), path.at(i));
     }
   }
   const std::size_t floorLevel = maxY + 2;

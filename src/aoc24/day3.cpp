@@ -26,8 +26,12 @@ solve(Input input) noexcept // NOLINT(bugprone-exception-escape)
     } else if (matchedStr == "don't()") {
       mulEnabled = false;
     } else {
+      // NOLINTBEGIN(cppcoreguidelines-pro-bounds-avoid-unchecked-container-access)
+      // std::smatch has no bounds-checked alternative to operator[]; groups
+      // 1 and 2 are guaranteed present here by the regex's own structure.
       const auto left = toNumber((*iter)[1]);
       const auto right = toNumber((*iter)[2]);
+      // NOLINTEND(cppcoreguidelines-pro-bounds-avoid-unchecked-container-access)
       const auto mul = left * right;
       part1 += mul;
       if (mulEnabled) {

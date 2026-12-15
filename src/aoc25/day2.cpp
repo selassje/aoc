@@ -9,7 +9,7 @@ namespace {
 
 using aoc25::day2::Range;
 bool
-isInvalid(std::string_view idStr, std::size_t seqSize)
+isInvalid(const std::string& idStr, std::size_t seqSize)
 {
   if (seqSize == 0) {
     return false;
@@ -20,9 +20,9 @@ isInvalid(std::string_view idStr, std::size_t seqSize)
   }
   const auto seqCount = size / seqSize;
   for (std::size_t i = 0; i < seqSize; ++i) {
-    const auto first = idStr[i];
+    const auto first = idStr.at(i);
     for (std::size_t j = 0; j < seqCount; ++j) {
-      if (idStr[i + (j * seqSize)] != first) {
+      if (idStr.at(i + (j * seqSize)) != first) {
         return false;
       }
     }

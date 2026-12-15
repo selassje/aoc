@@ -16,8 +16,8 @@ isRegionValid(const Region& region, const ShapeGrids& shapes)
   std::uint64_t tilesCount = 0;
   for (auto shapeIndex = 0UZ; shapeIndex < region.shapesCount.size();
        ++shapeIndex) {
-    tilesCount +=
-      shapes[shapeIndex].count(Tile::Full) * region.shapesCount[shapeIndex];
+    tilesCount += shapes.at(shapeIndex).count(Tile::Full) *
+                  region.shapesCount.at(shapeIndex);
   }
   return tilesCount <= region.width * region.height;
 }

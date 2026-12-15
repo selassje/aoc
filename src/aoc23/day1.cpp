@@ -11,17 +11,28 @@ namespace aoc23::day1 {
 
 using DigitMap = std::map<std::string_view, std::size_t>;
 
-const DigitMap DIGIT_MAP_PART1 = { { "1", 1 }, { "2", 2 }, { "3", 3 },
-                                   { "4", 4 }, { "5", 5 }, { "6", 6 },
-                                   { "7", 7 }, { "8", 8 }, { "9", 9 } };
-
-const DigitMap DIGIT_MAP_PART2 = {
-  { "1", 1 },     { "2", 2 },     { "3", 3 },    { "4", 4 },    { "5", 5 },
-  { "6", 6 },     { "7", 7 },     { "8", 8 },    { "9", 9 },    { "one", 1 },
-  { "two", 2 },   { "three", 3 }, { "four", 4 }, { "five", 5 }, { "six", 6 },
-  { "seven", 7 }, { "eight", 8 }, { "nine", 9 }
-};
 namespace {
+
+const DigitMap&
+getDigitMapPart1()
+{
+  static const DigitMap digitMap = { { "1", 1 }, { "2", 2 }, { "3", 3 },
+                                     { "4", 4 }, { "5", 5 }, { "6", 6 },
+                                     { "7", 7 }, { "8", 8 }, { "9", 9 } };
+  return digitMap;
+}
+
+const DigitMap&
+getDigitMapPart2()
+{
+  static const DigitMap digitMap = {
+    { "1", 1 },     { "2", 2 },     { "3", 3 },    { "4", 4 },    { "5", 5 },
+    { "6", 6 },     { "7", 7 },     { "8", 8 },    { "9", 9 },    { "one", 1 },
+    { "two", 2 },   { "three", 3 }, { "four", 4 }, { "five", 5 }, { "six", 6 },
+    { "seven", 7 }, { "eight", 8 }, { "nine", 9 }
+  };
+  return digitMap;
+}
 std::size_t
 solveInternal(const Input& input, const DigitMap& digitMap)
 {
@@ -56,7 +67,7 @@ solveInternal(const Input& input, const DigitMap& digitMap)
 Result
 solve(const Input& input)
 {
-  return { solveInternal(input, DIGIT_MAP_PART1),
-           solveInternal(input, DIGIT_MAP_PART2) };
+  return { solveInternal(input, getDigitMapPart1()),
+           solveInternal(input, getDigitMapPart2()) };
 }
 }

@@ -52,7 +52,12 @@ struct Cubes : public std::vector<CubeEx>
 
   [[nodiscard]] bool contains(const CubeEx& cube) const
   {
-    return std::ranges::find(*this, cube) != end();
+    // std::ranges::find (not find_if) hits a known MSVC STL bug for
+    // defaulted-equality types whose size isn't 1/2/4/8 bytes:
+    // https://github.com/microsoft/STL/issues/6294
+    return std::ranges::find_if(*this, [&cube](const CubeEx& other) {
+             return other == cube;
+           }) != end();
   }
 };
 

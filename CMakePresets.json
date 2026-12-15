@@ -16,7 +16,7 @@
         "CMAKE_BUILD_TYPE":"Debug",
         "ENABLE_TESTS": "ON",
         "CMAKE_EXPORT_COMPILE_COMMANDS": "ON",
-        "CMAKE_EXPERIMENTAL_CXX_IMPORT_STD":"d0edc3af-4c50-42ea-a356-e2862fe7a444",
+        "CMAKE_EXPERIMENTAL_CXX_IMPORT_STD":"f35a9ac6-8463-4d38-8eec-5d6008153e7d",
         "CMAKE_CXX_MODULE_STD": "ON"
       }
     },
@@ -188,7 +188,7 @@
       "cacheVariables": {
         "ENABLE_TESTS": "ON",
         "CMAKE_CXX_MODULE_STD": "OFF",
-        "CMAKE_EXPERIMENTAL_CXX_IMPORT_STD":"d0edc3af-4c50-42ea-a356-e2862fe7a444"
+        "CMAKE_EXPERIMENTAL_CXX_IMPORT_STD":"f35a9ac6-8463-4d38-8eec-5d6008153e7d"
       },
       "condition": {
        "type": "equals",

@@ -6,7 +6,6 @@ env:
   UBUNTU: ubuntu-24.04
   NINJA_VER: 1.11.1
   GCC_VER: 16
-  MVSC_VER: 14.51
   CMAKE_VER: 4.4.0
   LLVM_VER_UBUNTU: 22
   LLVM_VER_WIN: 22.1.7
@@ -86,11 +85,10 @@ jobs:
           $process = Start-Process -FilePath vs_buildtools.exe -ArgumentList "--installPath", "$pwd\VSBuildTools", "--passive", "--wait","--add", "Microsoft.VisualStudio.Component.VC.Tools.x86.x64"  -Wait -PassThru
           Write-Output $process.ExitCode 
         if: ${{ matrix.os == 'windows-latest'}}
-      - name: Setup MSVC 
+      - name: Setup MSVC
         uses: TheMrMilchmann/setup-msvc-dev@v2
         with:
           arch: x64
-          toolset: ${{env.MVSC_VER}}
         if: ${{ matrix.os == 'windows-latest'}}
       - name: Configure
         run:  cmake -S . -B build -G Ninja 

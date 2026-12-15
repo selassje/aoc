@@ -54,7 +54,7 @@ readInput(const std::string_view path_)
 }
 namespace aoc22::day15 {
 
-template<typename std::int32_t, typename std::int32_t>
+template<std::int32_t, std::int32_t>
 Result
 solve(const Input&); // NOLINT
 

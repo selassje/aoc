@@ -26,7 +26,7 @@ readInput(const std::string_view path)
   while (std::getline(ifs, line)) {
     std::vector<char> row(line.size(), -1);
     for (IndexType x = 0; x < line.size(); ++x) {
-      auto c = line[x];
+      auto c = line.at(x);
       if (c == 'S') {
         input.startPosition = { x, y };
         c = 'a';
@@ -35,7 +35,7 @@ readInput(const std::string_view path)
         input.finalPosition = { x, y };
         c = 'z';
       }
-      row[x] = c;
+      row.at(x) = c;
     }
     input.grid.push_back(row);
     ++y;

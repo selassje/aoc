@@ -24,7 +24,7 @@ readInput(std::string_view path)
     std::replace(line->begin(), line->end(), ',', ' ');
     const auto numbers = inputs::parseStringDynamic<std::uint64_t>(*line);
     for (std::size_t i = 0; i < numbers.size(); i += 2) {
-      input.emplace_back(numbers[i], numbers[i + 1]);
+      input.emplace_back(numbers.at(i), numbers.at(i + 1));
     }
   }
   return input;

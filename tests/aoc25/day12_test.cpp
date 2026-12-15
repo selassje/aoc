@@ -26,8 +26,8 @@ readInput(std::string_view path)
           std::ranges::replace(*line, ':', ' ');
           std::ranges::replace(*line, 'x', ' ');
           const auto numbers = inputs::parseStringDynamic<std::uint64_t>(*line);
-          region.width = numbers[0];
-          region.height = numbers[1];
+          region.width = numbers.at(0);
+          region.height = numbers.at(1);
           region.shapesCount =
             std::vector<std::uint64_t>(numbers.begin() + 2, numbers.end());
           input.regions.push_back(region);

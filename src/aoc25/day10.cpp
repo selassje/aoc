@@ -25,7 +25,7 @@ countMinimumPressesForLights(const Machine& machine)
   const std::uint64_t targetState = [&]() {
     std::uint64_t state = 0;
     for (std::size_t i = 0; i < machine.lights.size(); ++i) {
-      if (machine.lights[i] == Light::On) {
+      if (machine.lights.at(i) == Light::On) {
         state |= (1ULL << i);
       }
     }
@@ -57,7 +57,8 @@ struct Equation
   {
     Rational result = constant;
     for (std::size_t i = 0; i < coefficients.size(); ++i) {
-      result += coefficients[i] * static_cast<Rational>(variableValues[i]);
+      result +=
+        coefficients.at(i) * static_cast<Rational>(variableValues.at(i));
       result.reduce();
     }
     return result;
@@ -68,14 +69,14 @@ struct Equation
     result.constant = scalar * equation.constant;
     result.coefficients.resize(equation.coefficients.size(), { 0, 1 });
     for (std::size_t i = 0; i < equation.coefficients.size(); ++i) {
-      result.coefficients[i] = scalar * equation.coefficients[i];
+      result.coefficients.at(i) = scalar * equation.coefficients.at(i);
     }
     return result;
   }
 
   Equation& substitute(std::size_t variableIndex, const Equation& substitution)
   {
-    const auto coeff = coefficients[variableIndex];
+    const auto coeff = coefficients.at(variableIndex);
     constant += coeff * substitution.constant;
     constant.reduce();
     for (std::size_t i = 0; i < substitution.coefficients.size(); ++i) {
@@ -83,11 +84,11 @@ struct Equation
         if (i >= coefficients.size()) {
           coefficients.resize(i + 1, { 0, 1 });
         }
-        coefficients[i] += coeff * substitution.coefficients[i];
-        coefficients[i].reduce();
+        coefficients.at(i) += coeff * substitution.coefficients.at(i);
+        coefficients.at(i).reduce();
       }
     }
-    coefficients[variableIndex] = { 0, 1 };
+    coefficients.at(variableIndex) = { 0, 1 };
     return *this;
   }
 };
@@ -155,7 +156,7 @@ getEquationsAndFreeVariables(const RefMatrix& refMatrix)
   for (std::size_t row = 0; row < rowCount; ++row) {
     for (std::size_t c = 0; c < colCount - 1; ++c) {
       if (refMatrix[c, row].nom != 0) {
-        dependentVariables[row] = c;
+        dependentVariables.try_emplace(row, 0).first->second = c;
         break;
       }
     }
@@ -175,13 +176,13 @@ getEquationsAndFreeVariables(const RefMatrix& refMatrix)
 #pragma warning(disable : 6293)
   for (std::size_t row = rowCount - 1; row < rowCount; --row) {
 #pragma warning(default : 6293)
-    const auto targetVar = dependentVariables[row];
+    const auto targetVar = dependentVariables.try_emplace(row, 0).first->second;
     Equation equation{};
     for (std::size_t col = 0; col < colCount - 1; ++col) {
       equation.coefficients.resize(colCount - 1, {});
       if (col != targetVar && refMatrix[col, row].nom != 0) {
         const auto coefficient = refMatrix[col, row];
-        equation.coefficients[col] = -coefficient;
+        equation.coefficients.at(col) = -coefficient;
       }
     }
     equation.constant = refMatrix[colCount - 1, row];
@@ -194,14 +195,15 @@ getEquationsAndFreeVariables(const RefMatrix& refMatrix)
     std::size_t prevRow = row + 1;
     while (prevRow < rowCount) {
       if (dependentVariables.contains(prevRow)) {
-        const auto varIndex = dependentVariables[prevRow];
-        if (equation.coefficients[varIndex].nom != 0) {
-          equation.substitute(varIndex, equations[varIndex]);
+        const auto varIndex =
+          dependentVariables.try_emplace(prevRow, 0).first->second;
+        if (equation.coefficients.at(varIndex).nom != 0) {
+          equation.substitute(varIndex, equations.at(varIndex));
         }
       }
       ++prevRow;
     }
-    equations[targetVar] = equation;
+    equations.at(targetVar) = equation;
   }
   return std::tuple{ equations, freeVariables };
 }
@@ -214,11 +216,11 @@ countMinimumPressesForJoltages(const Machine& machine)
   Shape augmentedMatrix{ { m + 1, n }, 0 };
 
   for (std::size_t i = 0; i < n; ++i) {
-    augmentedMatrix[m, i] = static_cast<std::int32_t>(machine.joltages[i]);
+    augmentedMatrix[m, i] = static_cast<std::int32_t>(machine.joltages.at(i));
   }
 
   for (std::size_t i = 0; i < machine.wirings.size(); ++i) {
-    const auto& wiring = machine.wirings[i];
+    const auto& wiring = machine.wirings.at(i);
     for (const auto& button : wiring) {
       augmentedMatrix[i, button] = 1;
     }
@@ -242,13 +244,13 @@ countMinimumPressesForJoltages(const Machine& machine)
        ++freeVarCombination) {
     std::uint64_t remainder = freeVarCombination;
     for (auto i : freeVariables) {
-      variableValues[i] =
+      variableValues.at(i) =
         static_cast<std::int32_t>(remainder % maxFreeVariableSearchRange);
       remainder /= maxFreeVariableSearchRange;
     }
     bool validSolution = true;
     for (std::size_t i = 0; i < equations.size(); ++i) {
-      const auto value = equations[i](variableValues);
+      const auto value = equations.at(i)(variableValues);
       if (value.nom * value.denom < 0) {
         validSolution = false;
         break;
@@ -258,7 +260,7 @@ countMinimumPressesForJoltages(const Machine& machine)
           validSolution = false;
           break;
         }
-        variableValues[i] = value.nom / value.denom;
+        variableValues.at(i) = value.nom / value.denom;
       }
     }
     if (validSolution) {

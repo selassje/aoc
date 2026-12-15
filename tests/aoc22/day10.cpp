@@ -41,9 +41,9 @@ readInput(const std::string_view path)
     Instruction instruction{};
     std::istringstream iss{ line };
     split(iss);
-    if (words[0] == addXInstruction) {
-      instruction = aoc22::day10::AddX{ std::stoll(words[1]) };
-    } else if (words[0] == noopIntruction) {
+    if (words.at(0) == addXInstruction) {
+      instruction = aoc22::day10::AddX{ std::stoll(words.at(1)) };
+    } else if (words.at(0) == noopIntruction) {
       instruction = aoc22::day10::Noop{};
     }
     input.push_back(instruction);

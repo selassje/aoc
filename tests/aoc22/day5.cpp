@@ -57,11 +57,11 @@ readInput(const std::string_view path)
         Move m{};
         iss >> m.quantity >> m.from >> m.to;
         moves.push_back(m);
-      } else if (line.find('[') != std::string::npos) {
+      } else if (line.contains('[')) {
         for (std::size_t i = 0; i < stacksNum; ++i) {
-          auto crate = line[(4 * i) + 1];
+          auto crate = line.at((4 * i) + 1);
           if (crate != ' ') {
-            deques[i].push_front(crate);
+            deques.at(i).push_front(crate);
           }
         }
       }

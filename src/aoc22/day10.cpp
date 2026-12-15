@@ -41,8 +41,8 @@ solve(const Input& input)
     std::size_t addedCycles = noopCycles;
     std::int64_t addedX = 0;
 
-    if (input[i].index() == 0) {
-      const auto& addX = std::get<AddX>(input[i]);
+    if (input.at(i).index() == 0) {
+      const auto& addX = std::get<AddX>(input.at(i));
       addedCycles = addXCycles;
       addedX = addX.x;
     }
@@ -57,7 +57,7 @@ solve(const Input& input)
       const auto column = (cycle_ - 1) % CRT_WIDTH;
       const auto row = (cycle_ - 1) / CRT_WIDTH;
       const auto columnSigned = static_cast<int64_t>(column);
-      crt[row][column] =
+      crt.at(row).at(column) =
         columnSigned >= registerX - 1 && columnSigned <= registerX + 1 ? '#'
                                                                        : '.';
     };

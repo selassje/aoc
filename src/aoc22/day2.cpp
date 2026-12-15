@@ -16,6 +16,8 @@ using enum aoc22::day2::Move;
 
 namespace aoc22::day2 {
 
+namespace {
+
 struct ExceptionBase : std::exception
 {
   std::string message;
@@ -40,8 +42,6 @@ struct InputErrorMoveOutOfRange : ExceptionBase
   {
   }
 };
-
-namespace {
 
 enum class Outcome : unsigned char
 {
@@ -116,7 +116,7 @@ std::pair<unsigned int, unsigned int>
 solve(const Guide& guide)
 {
   for (std::size_t i = 0; i < std::size(guide); ++i) {
-    auto const& [first, second] = guide[i];
+    auto const& [first, second] = guide.at(i);
     auto checkMove = [](const Move& m) {
       const auto c = std::to_underlying(m);
       static constexpr auto rock = std::to_underlying(Rock);

@@ -30,12 +30,12 @@ solve(const Input& input)
 
   std::size_t part1 = 0;
   for (std::size_t i = 0; i < originalCardCount; ++i) {
-    const auto& card = input[i];
+    const auto& card = input.at(i);
     const auto matches = getCardMatches(card);
     part1 += matches == 0 ? 0 : 1ULL << (matches - 1);
     for (std::size_t j = i + 1; j <= i + matches && j < originalCardCount;
          ++j) {
-      cardCount[j] += cardCount[i];
+      cardCount.at(j) += cardCount.at(i);
     }
   }
   const std::size_t part2 =

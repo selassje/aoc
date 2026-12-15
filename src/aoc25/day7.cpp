@@ -3,6 +3,8 @@ module aoc25.day7;
 import aoc.matrix;
 import std;
 
+namespace {
+
 enum class TileEx : std::uint8_t
 {
   Empty = 0,
@@ -11,20 +13,8 @@ enum class TileEx : std::uint8_t
   Beam,
 };
 
-struct Point
-{
-  std::size_t x;
-  std::size_t y;
-
-  bool operator<(const Point& other) const
-  {
-    return (y < other.y) || (y == other.y && x < other.x);
-  }
-};
-
 using Shape = aoc::matrix::Matrix<TileEx>;
 
-namespace {
 auto
 tryUpdate(Shape& matrix)
 {
@@ -63,7 +53,7 @@ auto
 countSplits(const Shape& matrix)
 {
   Shape tmpMatrix = matrix;
-  const auto start = tmpMatrix.find(TileEx::Start)[0];
+  const auto start = tmpMatrix.find(TileEx::Start).at(0);
   tmpMatrix[start.x, start.y] = TileEx::Beam;
   std::uint64_t count = 0;
   while (const auto splitted = tryUpdate(tmpMatrix)) {
@@ -75,7 +65,7 @@ countSplits(const Shape& matrix)
 auto
 countUniqueTimelines(const Shape& matrix)
 {
-  const auto start = matrix.find(TileEx::Start)[0];
+  const auto start = matrix.find(TileEx::Start).at(0);
   aoc::matrix::Matrix dp{ { matrix.width(), matrix.height() }, 0ULL };
   for (std::size_t x = 0; x < matrix.width(); ++x) {
     dp[x, matrix.height() - 1] = 1;

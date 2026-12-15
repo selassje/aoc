@@ -32,7 +32,7 @@ getClosestPairs(const Input& input)
   pairs.reserve((size * (size - 1)) / 2);
   for (std::size_t i = 0; i < size; ++i) {
     for (std::size_t j = i + 1; j < size; ++j) {
-      pairs.emplace_back(std::make_pair(input[i], input[j]));
+      pairs.emplace_back(std::make_pair(input.at(i), input.at(j)));
     }
   }
   std::ranges::sort(pairs, [&](const Pair& a, const Pair& b) {
@@ -73,7 +73,7 @@ buildCircuits(const Pairs& pairs, std::size_t totalJunctionsOrSteps)
   }();
 
   while (testCondition()) {
-    const auto& [a, b] = pairs[step++];
+    const auto& [a, b] = pairs.at(step++);
     const auto circuitA = findCircuitContaining(circuits, a);
     const auto circuitB = findCircuitContaining(circuits, b);
     part2 = a.x * b.x;
@@ -117,7 +117,7 @@ solve(const Input& input, std::size_t part1Steps)
 
   std::uint64_t part1 = 1;
   for (std::size_t i = 0; i < 3; ++i) {
-    part1 *= circuits[i].size();
+    part1 *= circuits.at(i).size();
   }
 
   const std::uint64_t part2 = buildCircuits<false>(pairs, junctions);

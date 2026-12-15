@@ -12,9 +12,9 @@ getOrders()
 {
   constexpr static auto base = 10;
   std::array<std::uint64_t, count> orders{};
-  orders[count - 1] = 1;
+  orders.at(count - 1) = 1;
   for (std::size_t i = 1; i < count; ++i) {
-    orders[count - i - 1] = orders[count - i] * base;
+    orders.at(count - i - 1) = orders.at(count - i) * base;
   }
   return orders;
 }
@@ -38,7 +38,7 @@ getMaxJoltage(const Bank& bank)
     const auto maxBatteryIt = std::max_element(beginIt, endIt);
     const std::uint64_t batteryJoltage = *maxBatteryIt - zero;
     beginIt = maxBatteryIt + 1;
-    max += orders[battery] * batteryJoltage;
+    max += orders.at(battery) * batteryJoltage;
   }
   return max;
 }

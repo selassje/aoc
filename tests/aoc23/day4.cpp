@@ -56,10 +56,10 @@ readInput(const std::string_view path)
   std::string line{};
   while (std::getline(ifs, line)) {
     Card card{};
-    const auto listsStr = split(line, ':')[1];
+    const auto listsStr = split(line, ':').at(1);
     const auto numbersStrs = split(listsStr, '|');
-    card.winningNumbers = readNumbers(numbersStrs[0]);
-    card.actualNumbers = readNumbers(numbersStrs[1]);
+    card.winningNumbers = readNumbers(numbersStrs.at(0));
+    card.actualNumbers = readNumbers(numbersStrs.at(1));
     input.push_back(card);
   }
   return input;

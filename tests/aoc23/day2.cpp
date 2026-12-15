@@ -43,13 +43,13 @@ readInput(const std::string_view path)
   std::string line{};
   while (std::getline(ifs, line)) {
     Game game{};
-    const auto drawsStr = split(line, ':')[1];
+    const auto drawsStr = split(line, ':').at(1);
     for (const auto& drawStr : split(drawsStr, ';')) {
       Draw draw{};
       for (const auto& cubeStr : split(drawStr, ',')) {
         const auto words = split(cubeStr, ' ');
-        const auto count = std::strtoull(words[1].c_str(), nullptr, 10);
-        const auto& colour = words[2];
+        const auto count = std::strtoull(words.at(1).c_str(), nullptr, 10);
+        const auto& colour = words.at(2);
         if (colour == "red") {
           draw.redCount = count;
         }

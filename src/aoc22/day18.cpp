@@ -11,6 +11,8 @@
 
 namespace aoc22::day18 {
 
+namespace {
+
 struct CubeEx
 {
   std::int32_t x;
@@ -74,8 +76,6 @@ constexpr std::array<CubeEx, 6> SHIFTS = { CubeEx{ 1, 0, 0 }, { -1, 0, 0 },
                                            { 0, 1, 0 },       { 0, -1, 0 },
                                            { 0, 0, 1 },       { 0, 0, -1 } };
 
-namespace {
-
 Cubes
 getNeighbouringAirCubes(const CubeEx& cube, const Cubes& dropletCubes)
 {
@@ -90,14 +90,11 @@ getNeighbouringAirCubes(const CubeEx& cube, const Cubes& dropletCubes)
   return airCubes;
 }
 
-}
 struct ScanResult
 {
   bool isInternal{};
   Cubes cubes;
 };
-
-namespace {
 
 ScanResult
 scanForAirCubes(const CubeEx& cube,

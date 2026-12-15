@@ -8,15 +8,15 @@
 
 namespace aoc23::day5 {
 
+using MapArray = std::array<Map, 7>; // NOLINT
+
+namespace {
+
 struct DestinationAndRemainingLengthInTheCurrentRange
 {
   std::size_t destination;
   std::size_t remainingLength;
 };
-
-using MapArray = std::array<Map, 7>; // NOLINT
-
-namespace {
 
 DestinationAndRemainingLengthInTheCurrentRange
 getDestinationAndRemainingLength(std::size_t source, const Map& map)
@@ -66,11 +66,11 @@ solve(const Input& input)
   std::size_t part1 = std::numeric_limits<std::size_t>::max();
   std::size_t part2 = std::numeric_limits<std::size_t>::max();
   for (std::size_t i = 0; i < input.seeds.size(); ++i) {
-    auto seed = input.seeds[i];
+    auto seed = input.seeds.at(i);
     part1 = std::min(part1, getLocationAndNextSeed(seed).location);
     if ((i + 1) % 2 == 0) {
-      seed = input.seeds[i - 1];
-      const auto endSeed = seed + input.seeds[i] - 1;
+      seed = input.seeds.at(i - 1);
+      const auto endSeed = seed + input.seeds.at(i) - 1;
       while (seed <= endSeed) {
         const auto& [location, nextSeed] = getLocationAndNextSeed(seed);
         part2 = std::min(part2, location);

@@ -13,7 +13,11 @@ auto
 readInput(std::string_view path)
 {
   auto fileReader = inputs::FileReader{ path };
-  return *fileReader.readLine();
+  auto line = fileReader.readLine();
+  if (!line) {
+    throw std::runtime_error("expected a non-empty input file");
+  }
+  return *line;
 }
 }
 

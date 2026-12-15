@@ -23,7 +23,7 @@ readInput(std::string_view path)
   while (auto line = fileReader.readLine()) {
     std::replace(std::begin(*line), std::end(*line), ':', ' ');
     auto record = inputs::parseStringDynamic<std::size_t>(*line);
-    const auto testValue = record[0];
+    const auto testValue = record.at(0);
     record.erase(record.begin());
     input.emplace_back(testValue, record);
   }

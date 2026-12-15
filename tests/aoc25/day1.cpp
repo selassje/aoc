@@ -19,7 +19,7 @@ readInput(std::string_view path)
   Input input{};
   FileReader fileReader{ path };
   while (const auto& line = fileReader.readLine()) {
-    const auto direction = (*line)[0] == 'L' ? Left : Right;
+    const auto direction = line->at(0) == 'L' ? Left : Right;
     const auto count = std::strtoull(line->substr(1).c_str(), nullptr, 10);
     input.emplace_back(direction, count);
   }

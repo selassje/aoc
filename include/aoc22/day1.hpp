@@ -48,7 +48,7 @@ solve(const nested_unsigned_range auto& input)
 {
   const auto topThree = getTopThreeCaloriesPerElf(input);
   const auto sum = std::reduce(topThree.begin(), topThree.end(), 0U);
-  const auto max = topThree[0];
+  const auto max = topThree.at(0);
   return std::make_pair(max, sum);
 }
 

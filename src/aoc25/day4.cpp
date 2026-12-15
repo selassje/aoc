@@ -30,10 +30,10 @@ getNeighbours(const Input& input, Point point)
                                     : point.x + static_cast<std::size_t>(dx);
       const std::size_t ny = dx < 0 ? point.y - static_cast<std::size_t>(-dy)
                                     : point.y + static_cast<std::size_t>(dy);
-      if (ny < input.size() && nx < input[ny].size()) {
-        neighbours[index++] = input[ny][nx];
+      if (ny < input.size() && nx < input.at(ny).size()) {
+        neighbours.at(index++) = input.at(ny).at(nx);
       } else {
-        neighbours[index++] = Tile::Empty;
+        neighbours.at(index++) = Tile::Empty;
       }
     }
   }
@@ -44,14 +44,12 @@ auto
 getRemovableRolls(const Input& input)
 {
   std::vector<Point> removableRolls{};
-  for (std::size_t x = 0; x < input[0].size(); ++x) {
+  for (std::size_t x = 0; x < input.at(0).size(); ++x) {
     for (std::size_t y = 0; y < input.size(); ++y) {
       const auto neighbours = getNeighbours(input, Point{ x, y });
-      const auto rollCount = static_cast<std::size_t>(
-        std::count_if(neighbours.begin(), neighbours.end(), [](const Tile t) {
-          return t == Tile::Roll;
-        }));
-      if (input[y][x] == Tile::Roll && rollCount < 4) {
+      const auto rollCount = static_cast<std::size_t>(std::ranges::count_if(
+        neighbours, [](const Tile t) { return t == Tile::Roll; }));
+      if (input.at(y).at(x) == Tile::Roll && rollCount < 4) {
         removableRolls.emplace_back(Point{ x, y });
       }
     }
@@ -63,7 +61,7 @@ void
 removeRolls(Input& input, const std::vector<Point>& rollsToRemove)
 {
   for (const auto& point : rollsToRemove) {
-    input[point.y][point.x] = Tile::Empty;
+    input.at(point.y).at(point.x) = Tile::Empty;
   }
 }
 }

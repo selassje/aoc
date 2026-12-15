@@ -8,21 +8,24 @@
 #include <map>
 #include <ranges>
 #include <set>
+#include <stdexcept>
 #include <string>
 #include <string_view>
 #include <vector>
 
 namespace aoc22::day16 {
 
+namespace {
+
 struct ValveEx : Valve
 {
-  [[nodiscard]] std::size_t index() const noexcept
+  [[nodiscard]] std::size_t index() const
   {
     static constexpr std::size_t divider = 'Z' - 'A' + 1;
     auto toIndex = [](const char c) {
       return static_cast<std::size_t>(c - 'A');
     };
-    return (toIndex(name[0]) * divider) + toIndex(name[1]);
+    return (toIndex(name.at(0)) * divider) + toIndex(name.at(1));
   }
 };
 
@@ -36,17 +39,21 @@ public:
                            std::back_inserter(m_input),
                            [](const auto& v) { return ValveEx{ v }; });
   }
-  const ValveEx& operator[](std::string_view name) const noexcept
+  [[nodiscard]] const ValveEx& at(std::string_view name) const
   {
-    return *std::ranges::find(m_input, name, &ValveEx::name);
+    const auto it = std::ranges::find(m_input, name, &ValveEx::name);
+    if (it == m_input.end()) {
+      throw std::out_of_range("InputEx::at: no valve with that name");
+    }
+    return *it;
   }
 
-  const ValveEx& operator[](std::size_t index) const noexcept
+  [[nodiscard]] const ValveEx& at(std::size_t index) const
   {
     static constexpr std::size_t divider = 'Z' - 'A' + 1;
     const char hi = static_cast<char>((index / divider) + 'A');
     const char lo = static_cast<char>((index % divider) + 'A');
-    return (*this)[std::string{ hi, lo }];
+    return at(std::string{ hi, lo });
   }
 
   [[nodiscard]] auto begin() const noexcept { return m_input.begin(); }
@@ -55,8 +62,6 @@ public:
 private:
   std::vector<ValveEx> m_input;
 };
-
-namespace {
 
 auto
 findShortestPath(std::size_t src, const InputEx& input)
@@ -80,9 +85,9 @@ findShortestPath(std::size_t src, const InputEx& input)
   toBeVisitedValves.push_back(src);
   while (!toBeVisitedValves.empty()) {
     const auto valveIndex = toBeVisitedValves.front();
-    const auto& valve = input[valveIndex];
+    const auto& valve = input.at(valveIndex);
     for (const auto& neighbour : valve.connectedValves) {
-      const auto neighbourIndex = input[neighbour].index();
+      const auto neighbourIndex = input.at(neighbour).index();
       if (!visitedValves.contains(neighbourIndex)) {
         const auto canidateLength = distances[valveIndex] + 1;
         distances[neighbourIndex] =
@@ -96,7 +101,7 @@ findShortestPath(std::size_t src, const InputEx& input)
 
   auto nonZeroDistances =
     distances | std::views::filter([&input](const auto& pair) {
-      return input[pair.first].flowRate > 0;
+      return input.at(pair.first).flowRate > 0;
     });
   return std::map<std::size_t, std::size_t>(nonZeroDistances.begin(),
                                             nonZeroDistances.end());
@@ -116,7 +121,7 @@ maxPressureReleasePart1(std::size_t valve, // NOLINT
   openedValves_.insert(valve);
   const auto& distances = distMap.at(valve);
   for (const auto& [nextValve, d] : distances) {
-    const auto flowRate = input[nextValve].flowRate;
+    const auto flowRate = input.at(nextValve).flowRate;
     if (nextValve != valve && !openedValves.contains(nextValve)) {
       const auto minutesSpent = d + 1;
       if (minutes > minutesSpent) {
@@ -148,8 +153,8 @@ maxPressureReleasePart2(std::size_t valve1,
   for (const auto& [nextValve1, d1] : distances1) {
     for (const auto& [nextValve2, d2] : distances2) {
       if (nextValve1 != valve1 && nextValve2 != valve2) {
-        const auto flowRate1 = input[nextValve1].flowRate;
-        const auto flowRate2 = input[nextValve2].flowRate;
+        const auto flowRate1 = input.at(nextValve1).flowRate;
+        const auto flowRate2 = input.at(nextValve2).flowRate;
         const auto minutesSpent1 = d1 + 1;
         const auto minutesSpent2 = d2 + 1;
 

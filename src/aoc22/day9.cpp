@@ -9,12 +9,17 @@
 #include <utility>
 
 namespace aoc22::day9 {
+
+namespace {
+
 struct alignas(16) Position
 {
   std::int64_t x = 0;
   std::int64_t y = 0;
   std::strong_ordering operator<=>(const Position&) const = default;
 };
+
+}
 
 };
 
@@ -75,7 +80,7 @@ solve(const Moves& moves)
 
   for (const auto& move : moves) {
     for (std::size_t i = 0; i < move.count; ++i) {
-      performMove(knots[0], move.direction);
+      performMove(knots.at(0), move.direction);
       for (std::size_t k = 1; k < knots.size(); ++k) {
         const auto& head = knots.at(k - 1);
         auto& tail = knots.at(k);

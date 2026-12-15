@@ -31,7 +31,7 @@ solve(const Input& input)
   std::size_t part1 = 0;
   std::size_t part2 = 0;
   for (std::size_t i = 0; i < input.size(); ++i) {
-    const auto& game = input[i];
+    const auto& game = input.at(i);
     if (std::ranges::count_if(
           game, [&](const auto& draw) { return !isDrawValid(draw); }) == 0) {
       part1 += i + 1;

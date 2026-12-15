@@ -15,6 +15,9 @@
 #include <vector>
 
 namespace aoc22::day7 {
+
+namespace {
+
 template<typename... Ts>
 struct Overload : Ts... // NOLINT
 {
@@ -137,6 +140,8 @@ FileTree::getDirSizes(const Node& node, std::vector<std::size_t>& sizes)
   }
 }
 
+}
+
 std::pair<std::size_t, std::size_t>
 solve(const Input& input)
 {
@@ -169,7 +174,7 @@ solve(const Input& input)
   static constexpr std::size_t totalFilesystemSize = 70000000;
   static constexpr std::size_t neededSize = 30000000;
   const auto currentUnused =
-    totalFilesystemSize - dirSizes[dirSizes.size() - 1];
+    totalFilesystemSize - dirSizes.at(dirSizes.size() - 1);
   const auto sizeToDelete = neededSize - currentUnused;
 
   auto candidateDirSizesToDelete =

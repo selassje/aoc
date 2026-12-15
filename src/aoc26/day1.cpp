@@ -12,7 +12,7 @@ countOccurrences(const Input& input)
 {
   std::map<std::uint64_t, std::uint64_t> counts{};
   for (const auto id : input) {
-    ++counts[id];
+    ++counts.try_emplace(id, 0).first->second;
   }
   return counts;
 }
@@ -38,9 +38,10 @@ solve(const Input& input)
   const auto byCount = sortedByCount(input);
   const auto count = byCount.size();
 
-  const auto part2 = byCount[0].first * byCount[1].first * byCount[2].first;
-  const auto part1 = byCount[count - 1].first * byCount[count - 2].first *
-                     byCount[count - 3].first;
+  const auto part2 =
+    byCount.at(0).first * byCount.at(1).first * byCount.at(2).first;
+  const auto part1 = byCount.at(count - 1).first * byCount.at(count - 2).first *
+                     byCount.at(count - 3).first;
 
   return { part1, part2 };
 }

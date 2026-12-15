@@ -10,6 +10,8 @@
 
 namespace aoc22::day17 {
 
+namespace {
+
 struct Point
 {
   std::size_t x;
@@ -32,7 +34,7 @@ operator""_B(unsigned long long arg) noexcept // NOLINT
   return static_cast<std::byte>(arg);
 }
 
-static constexpr std::size_t ROW_WIDTH = 7;
+constexpr std::size_t ROW_WIDTH = 7;
 using TowerHeights = std::array<std::size_t, ROW_WIDTH>;
 
 class Tower
@@ -43,7 +45,7 @@ public:
   void setBitMapAt(Point bottomLeft, Rock type)
   {
     const auto typeIndex = static_cast<std::size_t>(type);
-    const auto val = ROCK_INFOS[typeIndex].bitMap;
+    const auto val = ROCK_INFOS.at(typeIndex).bitMap;
     const int shift = 4 - static_cast<int>(bottomLeft.x);
     for (std::size_t bitMapRowIndex = 0; bitMapRowIndex < 4; ++bitMapRowIndex) {
       const auto valShift = static_cast<std::uint16_t>(4 * bitMapRowIndex);
@@ -53,14 +55,14 @@ public:
       auto row = static_cast<std::byte>(
         static_cast<std::uint16_t>(val & nibbleShift) >> valShift);
       row = shift >= 0 ? row << shift : row >> std::abs(shift);
-      m_rows[y] = m_rows[y] | row;
+      m_rows.at(y) = m_rows.at(y) | row;
     }
     for (std::size_t i = 0; i < 4; ++i) {
       const auto x = bottomLeft.x + i;
       if (x <= ROW_WIDTH) {
-        m_towerHeights[x - 1] =
-          std::max(m_towerHeights[x - 1],
-                   bottomLeft.y + ROCK_INFOS[typeIndex].heights[i] - 1);
+        m_towerHeights.at(x - 1) =
+          std::max(m_towerHeights.at(x - 1),
+                   bottomLeft.y + ROCK_INFOS.at(typeIndex).heights.at(i) - 1);
       }
     }
     resizeForNextRock();
@@ -71,8 +73,8 @@ public:
   {
     const auto typeIndex = static_cast<std::size_t>(type);
     return bottomLeft.y == 0 || bottomLeft.x == 0 ||
-           bottomLeft.x + ROCK_INFOS[typeIndex].width > ROW_WIDTH + 1 ||
-           (getBitMapAt(bottomLeft) & ROCK_INFOS[typeIndex].bitMap) != 0;
+           bottomLeft.x + ROCK_INFOS.at(typeIndex).width > ROW_WIDTH + 1 ||
+           (getBitMapAt(bottomLeft) & ROCK_INFOS.at(typeIndex).bitMap) != 0;
   }
 
   [[nodiscard]] std::size_t height() const
@@ -86,7 +88,7 @@ public:
     const auto minTopHeight = std::ranges::min(m_towerHeights);
     TowerHeights relativeTowerHeights{};
     for (std::size_t i = 0; i < m_towerHeights.size(); ++i) {
-      relativeTowerHeights[i] = m_towerHeights[i] - minTopHeight;
+      relativeTowerHeights.at(i) = m_towerHeights.at(i) - minTopHeight;
     }
     return relativeTowerHeights;
   }
@@ -100,8 +102,8 @@ private:
     const int shift = 4 - static_cast<int>(bottomLeft.x);
     for (std::size_t bitMapRowIndex = 0; bitMapRowIndex < 4; ++bitMapRowIndex) {
       const auto y = bottomLeft.y + bitMapRowIndex;
-      auto row =
-        static_cast<std::uint16_t>(m_rows[y] & ROW_MASKS[bottomLeft.x - 1]);
+      auto row = static_cast<std::uint16_t>(m_rows.at(y) &
+                                            ROW_MASKS.at(bottomLeft.x - 1));
       row = shift >= 0 ? row >> static_cast<std::uint16_t>(shift)
                        : static_cast<std::uint16_t>(
                            row << static_cast<std::uint16_t>(abs(shift)));
@@ -133,8 +135,6 @@ private:
                    { 2, 0b0000000011001100, { 2, 2, 0, 0 } } };
 };
 
-namespace {
-
 void
 processNextRock(const Input& input,
                 Tower& tower,
@@ -145,7 +145,7 @@ processNextRock(const Input& input,
   std::size_t x = 3;
   std::size_t y = tower.height() + 4;
   while (true) {
-    const auto jet = input[jetIndex];
+    const auto jet = input.at(jetIndex);
     jetIndex = (jetIndex + 1) % jetCount;
     if (jet == JetDir::Left) {
       if (!tower.isCollision({ x - 1, y }, rock)) {
@@ -164,8 +164,6 @@ processNextRock(const Input& input,
                            static_cast<int>(Rock::Count));
 }
 
-}
-
 struct SimulationInput
 {
   TowerHeights towerHeights;
@@ -179,6 +177,8 @@ struct SimulationOutput
   std::size_t height;
   std::size_t count;
 };
+
+}
 
 Result
 solve(const Input& input)

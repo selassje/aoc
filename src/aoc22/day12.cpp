@@ -29,6 +29,8 @@ struct std::hash<aoc22::day12::Position>
 
 namespace aoc22::day12 {
 
+namespace {
+
 struct Exception : std::exception
 {
   std::string message;
@@ -42,8 +44,6 @@ struct Exception : std::exception
   }
 };
 
-namespace {
-
 void
 veryfiInput(const Input& input)
 {
@@ -55,27 +55,27 @@ veryfiInput(const Input& input)
     throw Exception{ std::format("{} Grid height is 0 ", prefix) };
   }
 
-  const auto width = grid[0].size();
+  const auto width = grid.at(0).size();
   if (width == 0) {
     throw Exception{ std::format("{} Grid width is 0 ", prefix) };
   }
 
   for (std::size_t i = 0; i < height; ++i) {
-    if (grid[i].size() != width) {
+    if (grid.at(i).size() != width) {
       throw Exception{ std::format(
         "{} Grid is ill formed : Row 0 has size {} but row {} has size {} ",
         prefix,
         width,
         i,
-        grid[i].size()) };
+        grid.at(i).size()) };
     }
     for (std::size_t j = 0; j < width; ++j) {
-      if (grid[i][j] < 'a' || grid[i][j] > 'z') {
+      if (grid.at(i).at(j) < 'a' || grid.at(i).at(j) > 'z') {
         throw Exception{ std::format(
           "{} Grid is ill formed : Value {} at ({},{}) is outside "
           "of the valid range ('a' - 'z') ",
           prefix,
-          grid[i][j],
+          grid.at(i).at(j),
           j,
           i) };
       }
@@ -93,7 +93,7 @@ veryfiInput(const Input& input)
   }
 
   if (const auto valueAtStart =
-        grid[input.startPosition.y][input.startPosition.x];
+        grid.at(input.startPosition.y).at(input.startPosition.x);
       valueAtStart != 'a') {
     throw Exception{ std::format("{} Input is ill formed : Value at {} start "
                                  "position ({},{}) should be 'a'",
@@ -113,7 +113,8 @@ veryfiInput(const Input& input)
       width,
       height) };
   }
-  const auto valueAtEnd = grid[input.finalPosition.y][input.finalPosition.x];
+  const auto valueAtEnd =
+    grid.at(input.finalPosition.y).at(input.finalPosition.x);
   if (valueAtEnd != 'z') {
     throw Exception{ std::format("{} Input is ill formed : Value at {} final "
                                  "position ({},{}) should be 'z'",
@@ -131,7 +132,7 @@ solve(const Input& input)
 
   const auto& grid = input.grid;
   const auto height = grid.size();
-  const auto width = grid[0].size();
+  const auto width = grid.at(0).size();
   static constexpr auto maxDistance =
     std::numeric_limits<decltype(Result::part1)>::max();
 
@@ -150,7 +151,7 @@ solve(const Input& input)
   }
 
   auto isStepPossible = [&](const auto& src, const auto& dst) {
-    return grid[src.y][src.x] + 1 >= grid[dst.y][dst.x] &&
+    return grid.at(src.y).at(src.x) + 1 >= grid.at(dst.y).at(dst.x) &&
            !(visitedPositions.contains(src) ||
              std::ranges::find(toBeVisitedPositions, src) !=
                toBeVisitedPositions.end());
@@ -200,7 +201,7 @@ solve(const Input& input)
 
   auto positionsA =
     distances | std::views::filter([&grid](const auto& position) {
-      return grid[position.first.y][position.first.x] == 'a';
+      return grid.at(position.first.y).at(position.first.x) == 'a';
     });
 
   const auto part2 = std::ranges::min_element(

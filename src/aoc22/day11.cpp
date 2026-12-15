@@ -14,6 +14,8 @@
 
 namespace aoc22::day11 {
 
+namespace {
+
 struct ExceptionBase : std::exception
 {
   std::string message;
@@ -83,8 +85,6 @@ struct InputErrorNextMonkeyTestPass : ExceptionBase
   }
 };
 
-namespace {
-
 void
 verifyInput(const Input& input)
 {
@@ -93,18 +93,18 @@ verifyInput(const Input& input)
   }
 
   for (std::size_t i = 0; i < input.size(); ++i) {
-    if (input[i].nextMonkeyTestFail >= input.size()) {
+    if (input.at(i).nextMonkeyTestFail >= input.size()) {
       throw InputErrorNextMonkeyTestFail{ i,
-                                          input[i].nextMonkeyTestFail,
+                                          input.at(i).nextMonkeyTestFail,
                                           input.size() };
     }
-    if (input[i].nextMonkeyTestPass >= input.size()) {
+    if (input.at(i).nextMonkeyTestPass >= input.size()) {
       throw InputErrorNextMonkeyTestPass{ i,
-                                          input[i].nextMonkeyTestPass,
+                                          input.at(i).nextMonkeyTestPass,
                                           input.size() };
     }
 
-    if (input[i].divisionTest == 0) {
+    if (input.at(i).divisionTest == 0) {
       throw InputErrorDivisionTest{ i };
     }
   }
@@ -153,25 +153,25 @@ solveInternal(const Input& input)
 
   for (int round = 0; round < ROUNDS; ++round) {
     for (std::size_t i = 0; i < input.size(); ++i) {
-      const auto& monkey = input[i];
-      for (const auto worryLevel : worryLevels[i]) {
+      const auto& monkey = input.at(i);
+      for (const auto worryLevel : worryLevels.at(i)) {
         const auto newLevel =
           getNewLevel(worryLevel, monkey.operation) % modulo / DIVIDE_NEW_LEVEL;
         const auto nextMonkey = newLevel % monkey.divisionTest == 0
                                   ? monkey.nextMonkeyTestPass
                                   : monkey.nextMonkeyTestFail;
 
-        worryLevels[nextMonkey].push_back(newLevel);
+        worryLevels.at(nextMonkey).push_back(newLevel);
       }
-      inspectionsCount[i] += worryLevels[i].size();
-      worryLevels[i].clear();
+      inspectionsCount.at(i) += worryLevels.at(i).size();
+      worryLevels.at(i).clear();
     }
   }
 
   std::ranges::partial_sort(
     inspectionsCount, inspectionsCount.begin() + 2, std::ranges::greater{});
 
-  return inspectionsCount[0] * inspectionsCount[1];
+  return inspectionsCount.at(0) * inspectionsCount.at(1);
 }
 }
 Result

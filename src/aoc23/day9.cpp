@@ -23,7 +23,8 @@ extrapolate(const Values& originalValues)
     sequences.emplace_back(size - 1, 0);
     for (std::size_t i = 0; i < size - 1; ++i) {
       const auto j = sequences.size() - 1;
-      sequences[j][i] = sequences[j - 1][i + 1] - sequences[j - 1][i];
+      sequences.at(j).at(i) =
+        sequences.at(j - 1).at(i + 1) - sequences.at(j - 1).at(i);
     }
     --size;
   }
@@ -34,17 +35,18 @@ extrapolate(const Values& originalValues)
   backwardSequences.back().insert(backwardSequences.back().begin(), 0);
   auto i = forwardSequences.size() - 2;
   while (true) {
-    forwardSequences[i].push_back(forwardSequences[i].back() +
-                                  forwardSequences[i + 1].back());
-    backwardSequences[i].insert(backwardSequences[i].begin(),
-                                backwardSequences[i][0] -
-                                  backwardSequences[i + 1][0]);
+    forwardSequences.at(i).push_back(forwardSequences.at(i).back() +
+                                     forwardSequences.at(i + 1).back());
+    backwardSequences.at(i).insert(backwardSequences.at(i).begin(),
+                                   backwardSequences.at(i).at(0) -
+                                     backwardSequences.at(i + 1).at(0));
     if (i-- == 0) {
       break;
     }
   }
 
-  return std::make_pair(forwardSequences[0].back(), backwardSequences[0][0]);
+  return std::make_pair(forwardSequences.at(0).back(),
+                        backwardSequences.at(0).at(0));
 }
 }
 Result

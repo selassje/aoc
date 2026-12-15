@@ -42,7 +42,7 @@ solvePart2(const Input& input)
 {
   std::array<std::uint64_t, WAYPOINT_COUNT> remaining{};
   for (const auto instruction : input) {
-    ++remaining[colorIndex(instruction)];
+    ++remaining.at(colorIndex(instruction));
   }
 
   std::uint64_t current = colorIndex('r');
@@ -53,7 +53,7 @@ solvePart2(const Input& input)
     std::uint64_t bestTarget = 0;
     std::uint64_t bestDistance = 0;
     for (std::uint64_t target = 0; target < WAYPOINT_COUNT; ++target) {
-      if (remaining[target] == 0) {
+      if (remaining.at(target) == 0) {
         continue;
       }
       const auto candidateDistance = distance(current, target);
@@ -63,7 +63,7 @@ solvePart2(const Input& input)
       }
     }
     total += bestDistance;
-    --remaining[bestTarget];
+    --remaining.at(bestTarget);
     current = bestTarget;
   }
   return total;

@@ -64,7 +64,7 @@ auto
 getColumns(const LettersMatrix& matrix)
 {
   const auto h = matrix.size();
-  const auto w = matrix[0].size();
+  const auto w = matrix.at(0).size();
   LettersMatrix columns{};
 
   for (std::size_t x = 0; x < w; ++x) {
@@ -72,9 +72,9 @@ getColumns(const LettersMatrix& matrix)
     column.resize(h);
     for (std::size_t y = 0; y < h; ++y) {
       if constexpr (REVERSE) {
-        column[y] = matrix[h - 1 - y][x];
+        column.at(y) = matrix.at(h - 1 - y).at(x);
       } else {
-        column[y] = matrix[y][x];
+        column.at(y) = matrix.at(y).at(x);
       }
     }
     columns.push_back(column);
@@ -87,7 +87,7 @@ getDiagonals(const LettersMatrix& matrix)
 {
   LettersMatrix diagonals{};
   const auto h = matrix.size();
-  const auto w = matrix[0].size();
+  const auto w = matrix.at(0).size();
 
   struct Quarter
   {
@@ -114,7 +114,7 @@ getDiagonals(const LettersMatrix& matrix)
       std::size_t y = quarter.startY;
       Letters diagonal{};
       while ((i != w - 1) || j % 2 == 1) {
-        diagonal.push_back(matrix[y][x]);
+        diagonal.push_back(matrix.at(y).at(x));
         if (y == quarter.endY || x == quarter.endX) {
           diagonals.push_back(diagonal);
           break;
@@ -140,9 +140,11 @@ solvePart2(const aoc24::day4::Input& input)
 {
   std::size_t result = 0;
   const auto h = input.size();
-  const auto w = input[0].size();
+  const auto w = input.at(0).size();
 
-  auto get = [&input](std::size_t x, std::size_t y) { return input[y][x]; };
+  auto get = [&input](std::size_t x, std::size_t y) {
+    return input.at(y).at(x);
+  };
 
   for (std::size_t y = 1; y < h - 1; ++y) {
     for (std::size_t x = 1; x < w - 1; ++x) {

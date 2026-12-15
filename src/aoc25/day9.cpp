@@ -6,15 +6,7 @@ using aoc25::day9::Input;
 using aoc25::day9::Point;
 using aoc25::day9::Result;
 
-struct PointHash
-{
-  std::size_t operator()(const Point& p) const noexcept
-  {
-    const auto h1 = static_cast<std::size_t>(p.x);
-    const auto h2 = static_cast<std::size_t>(p.y);
-    return h1 ^ (h2 + 0x9e3779b9 + (h1 << 6) + (h1 >> 2)); // NOLINT
-  }
-};
+namespace {
 
 enum class Tile : std::uint8_t
 {
@@ -40,7 +32,6 @@ using Walls = std::vector<Wall>;
 
 using Grid = aoc::matrix::Matrix<bool>;
 using PrefixSumGrid = aoc::matrix::Matrix<std::uint64_t>;
-namespace {
 
 auto
 getArea(const Point& a, const Point& b)
@@ -104,12 +95,12 @@ getCompressedCoordinates(const Input& input, const Rectangle& margin)
 
   std::size_t index = 0;
   for (const auto x : xCoordsSet) {
-    xCoordMap[x] = index++;
+    xCoordMap.emplace(x, index++);
   }
 
   index = 0;
   for (const auto y : yCoordsSet) {
-    yCoordMap[y] = index++;
+    yCoordMap.emplace(y, index++);
   }
 
   return std::make_pair(xCoordMap, yCoordMap);
@@ -174,8 +165,8 @@ solve(const Input& input)
   std::uint64_t maxY = 0;
   for (std::size_t i = 0; i < input.size(); ++i) {
     for (std::size_t j = i + 1; j < input.size(); ++j) {
-      const auto& a = input[i];
-      const auto& b = input[j];
+      const auto& a = input.at(i);
+      const auto& b = input.at(j);
       minX = std::min({ minX, a.x, b.x });
       maxX = std::max({ maxX, a.x, b.x });
       minY = std::min({ minY, a.y, b.y });
@@ -190,8 +181,8 @@ solve(const Input& input)
 
   Walls walls{};
   for (std::size_t i = 0; i < input.size(); ++i) {
-    const auto& redTilePoint = input[i];
-    const auto& nextRedTilePoint = input[(i + 1) % input.size()];
+    const auto& redTilePoint = input.at(i);
+    const auto& nextRedTilePoint = input.at((i + 1) % input.size());
     minX = std::min(redTilePoint.x, nextRedTilePoint.x);
     maxX = std::max(redTilePoint.x, nextRedTilePoint.x);
     minY = std::min(redTilePoint.y, nextRedTilePoint.y);
@@ -202,9 +193,10 @@ solve(const Input& input)
   Grid grid({ nX, nY }, false);
 
   for (auto& wall : walls) {
-    for (auto x = compressedX[wall.start.x]; x <= compressedX[wall.end.x];
+    for (auto x = compressedX.at(wall.start.x); x <= compressedX.at(wall.end.x);
          ++x) {
-      for (auto y = compressedY[wall.start.y]; y <= compressedY[wall.end.y];
+      for (auto y = compressedY.at(wall.start.y);
+           y <= compressedY.at(wall.end.y);
            ++y) {
         grid[x, y] = true;
       }
@@ -214,15 +206,15 @@ solve(const Input& input)
   const auto exteriorPoints = floodFindExteriorPoints(grid);
   const auto prefixSumGrid = calculatePrefixSumGrid(exteriorPoints);
   auto compress = [&](const Point& p) {
-    return Point{ compressedX[p.x], compressedY[p.y] };
+    return Point{ compressedX.at(p.x), compressedY.at(p.y) };
   };
 
   std::uint64_t maxAreaPart1 = 0;
   std::uint64_t maxAreaPart2 = 0;
   for (std::size_t i = 0; i < input.size(); ++i) {
     for (std::size_t j = i + 1; j < input.size(); ++j) {
-      const auto compressedI = compress(input[i]);
-      const auto compressedJ = compress(input[j]);
+      const auto compressedI = compress(input.at(i));
+      const auto compressedJ = compress(input.at(j));
       const auto topLeft = Point{ std::min(compressedI.x, compressedJ.x),
                                   std::min(compressedI.y, compressedJ.y) };
       const auto bottomRight = Point{ std::max(compressedI.x, compressedJ.x),
@@ -230,7 +222,7 @@ solve(const Input& input)
 
       const auto rectangleSum =
         getRectangleSum(Rectangle{ topLeft, bottomRight }, prefixSumGrid);
-      const auto area = getArea(input[i], input[j]);
+      const auto area = getArea(input.at(i), input.at(j));
       maxAreaPart1 = std::max(area, maxAreaPart1);
       if (area > maxAreaPart2 && rectangleSum == 0) {
         maxAreaPart2 = area;

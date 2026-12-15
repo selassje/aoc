@@ -8,6 +8,8 @@
 
 namespace aoc24::day6 {
 
+namespace {
+
 struct Position
 {
   std::size_t x;
@@ -31,13 +33,11 @@ struct GuardState
   constexpr std::strong_ordering operator<=>(const GuardState&) const = default;
 };
 
-namespace {
-
 std::optional<GuardState>
 moveGuard(const GuardState& guard, const Input& input)
 {
   const auto height = input.size();
-  const auto width = input[0].size();
+  const auto width = input.at(0).size();
   const auto [x, y] = guard.position;
 
   auto nextPosition = [&]() -> std::optional<Position> {
@@ -67,7 +67,7 @@ moveGuard(const GuardState& guard, const Input& input)
   }();
 
   if (nextPosition) {
-    if (input[nextPosition->y][nextPosition->x] != Tile::Obstacle) {
+    if (input.at(nextPosition->y).at(nextPosition->x) != Tile::Obstacle) {
       return GuardState{ *nextPosition, guard.direction };
     }
     const auto newDirection =
@@ -94,16 +94,16 @@ countCycles(const Position& start, const Input& input)
   Input changedInput = input;
   std::size_t cycles = 0;
   const auto height = input.size();
-  const auto width = input[0].size();
+  const auto width = input.at(0).size();
 
   for (std::size_t y = 0; y < height; ++y) {
     for (std::size_t x = 0; x < width; ++x) {
       {
-        if (input[y][x] == Tile::Empty) {
+        if (input.at(y).at(x) == Tile::Empty) {
           std::optional<GuardState> guard =
             GuardState{ { start }, Direction::N };
           std::set<GuardState> visitedPositions{ *guard };
-          changedInput[y][x] = Tile::Obstacle;
+          changedInput.at(y).at(x) = Tile::Obstacle;
           while ((guard = moveGuard(*guard, changedInput))) {
             if (visitedPositions.contains(*guard)) {
               ++cycles;
@@ -111,7 +111,7 @@ countCycles(const Position& start, const Input& input)
             }
             visitedPositions.insert(*guard);
           }
-          changedInput[y][x] = Tile::Empty;
+          changedInput.at(y).at(x) = Tile::Empty;
         }
       }
     }
@@ -123,12 +123,12 @@ Result
 solve(const Input& input)
 {
   const auto height = input.size();
-  const auto width = input[0].size();
+  const auto width = input.at(0).size();
 
   const auto startPosition = [&]() {
     for (std::size_t y = 0; y < height; ++y) {
       for (std::size_t x = 0; x < width; ++x) {
-        if (input[y][x] == Tile::Guard) {
+        if (input.at(y).at(x) == Tile::Guard) {
           return Position{ x, y };
         }
       }

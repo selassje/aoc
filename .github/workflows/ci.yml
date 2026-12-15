@@ -5,11 +5,11 @@ on: [push]
 env:
   UBUNTU: ubuntu-24.04
   NINJA_VER: 1.11.1
-  GCC_VER: 15
-  MVSC_VER: 14.50
-  CMAKE_VER: 4.2.0
-  LLVM_VER_UBUNTU: 21
-  LLVM_VER_WIN: 21.1.0
+  GCC_VER: 16
+  MVSC_VER: 14.51
+  CMAKE_VER: 4.4.0
+  LLVM_VER_UBUNTU: 22
+  LLVM_VER_WIN: 22.1.7
 
 jobs:
   build_and_test:
@@ -42,13 +42,16 @@ jobs:
         run: cmake --version
       - name: Set up GCC
         run: |
-          sudo add-apt-repository ppa:cppiber/build-depends
+          sudo add-apt-repository -y ppa:ubuntu-toolchain-r/test
           sudo apt-get update
-          sudo apt-get install g++-$GCC_VER
+          sudo apt-get install -y gcc-$GCC_VER g++-$GCC_VER
           sudo update-alternatives \
-            --install /usr/bin/g++ g++ /usr/bin/g++-$GCC_VER 50
+            --install /usr/bin/gcc gcc /usr/bin/gcc-$GCC_VER 100
+          sudo update-alternatives \
+            --install /usr/bin/g++ g++ /usr/bin/g++-$GCC_VER 100
           sudo mkdir -p /usr/lib/gcc/x86_64-linux-gnu/include/
-          sudo ln -s  /usr/include/c++/ /usr/lib/gcc/x86_64-linux-gnu/include/c++
+          sudo ln -s /usr/include/c++/ /usr/lib/gcc/x86_64-linux-gnu/include/c++
+          g++ --version
         if: ${{ matrix.cxx == 'g++'}}
       - name: Install Ninja
         uses: seanmiddleditch/gha-setup-ninja@master

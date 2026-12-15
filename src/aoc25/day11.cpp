@@ -19,6 +19,7 @@ public:
   }
 
 private:
+  // NOLINTNEXTLINE(readability-convert-member-functions-to-static)
   std::uint64_t findAllPathsCountAvodingImpl(IndexPair pair,
                                              std::size_t avoidIndex,
                                              Memo& memo) const
@@ -30,22 +31,23 @@ private:
       return 0;
     }
 
-    if (memo[pair.src]) {
-      return *memo[pair.src]; // NOLINT
+    if (memo.at(pair.src)) {
+      return *memo.at(pair.src); // NOLINT
     }
 
     std::uint64_t count = 0;
-    for (const auto& edge : getEdges()[pair.src]) {
+    for (const auto& edge : getEdges().try_emplace(pair.src).first->second) {
       count += findAllPathsCountAvodingImpl(
         { edge.dstIndex, pair.dst }, avoidIndex, memo);
     }
-    memo[pair.src] = count;
+    memo.at(pair.src) = count;
     return count;
   }
 
 public:
-  auto findAllPathsCountAvoiding(const VertixPair& pair,
-                                 const std::string& avoid) const
+  // NOLINTNEXTLINE(readability-convert-member-functions-to-static)
+  [[nodiscard]] auto findAllPathsCountAvoiding(const VertixPair& pair,
+                                               const std::string& avoid) const
   {
     const auto& vertexMap = getVertexMap();
     Memo memo(vertexMap.size());

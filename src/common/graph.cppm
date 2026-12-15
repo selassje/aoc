@@ -121,8 +121,8 @@ public:
     distances[srcIndex] = 0;
 
     auto compare = [&distances](std::uint64_t lhs, std::uint64_t rhs) {
-      if (distances[lhs] != distances[rhs]) {
-        return distances[lhs] < distances[rhs];
+      if (distances.at(lhs) != distances.at(rhs)) {
+        return distances.at(lhs) < distances.at(rhs);
       }
       return lhs < rhs;
     };
@@ -134,7 +134,7 @@ public:
       queue.erase(queue.begin());
       for (const auto& edge : m_Edges[currentVertex]) {
         const std::uint64_t altDistance =
-          distances[currentVertex] + edge.weight;
+          distances.at(currentVertex) + edge.weight;
         if (altDistance < distances[edge.dstIndex]) {
           queue.erase(currentVertex);
           distances[edge.dstIndex] = altDistance;

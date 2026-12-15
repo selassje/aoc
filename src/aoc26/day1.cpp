@@ -21,10 +21,8 @@ auto
 sortedByCount(const Input& input)
 {
   const auto counts = countOccurrences(input);
-  auto byCount = counts | std::views::transform([](const auto& entry) {
-                   return std::pair{ entry.first, entry.second };
-                 }) |
-                 std::ranges::to<std::vector>();
+  std::vector<std::pair<std::uint64_t, std::uint64_t>> byCount(counts.begin(),
+                                                               counts.end());
   std::ranges::sort(
     byCount, std::less{}, [](const auto& entry) { return entry.second; });
   return byCount;

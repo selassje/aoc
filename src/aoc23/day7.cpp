@@ -6,6 +6,8 @@
 #include <cstdint>
 namespace aoc23::day7 {
 
+namespace {
+
 enum class HandType : std::uint8_t
 {
   FiveOfKind = 6,
@@ -19,13 +21,13 @@ enum class HandType : std::uint8_t
 
 using enum HandType;
 using enum Card;
-namespace {
+
 HandType
-getType(const Hand& hand, bool part2) noexcept
+getType(const Hand& hand, bool part2)
 {
   std::array<std::size_t, 14> cardCount{};
   for (const auto& card : hand) {
-    ++cardCount[static_cast<std::size_t>(card)];
+    ++cardCount.at(static_cast<std::size_t>(card));
   }
   const auto jackOrJokerCount = std::ranges::count(hand, Card::JackOrJoker);
   auto count = [&cardCount](const std::size_t i) {
@@ -102,8 +104,8 @@ compareHands(const Hand& handL, const Hand& handR, bool part2)
         }
         return static_cast<std::size_t>(card);
       };
-      const auto cardL = value(handL[i]);
-      const auto cardR = value(handR[i]);
+      const auto cardL = value(handL.at(i));
+      const auto cardR = value(handR.at(i));
       if (cardL < cardR) {
         return true;
       }
@@ -126,7 +128,7 @@ solve(const Input& input)
     });
     std::size_t result = 0;
     for (std::size_t i = 0; i < rankedHands.size(); ++i) {
-      result += (i + 1) * rankedHands[i].bid;
+      result += (i + 1) * rankedHands.at(i).bid;
     }
     return result;
   };

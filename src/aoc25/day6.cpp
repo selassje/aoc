@@ -28,8 +28,8 @@ performOperation2(const aoc25::day6::Problem& problem)
   strOperands.resize(operandsCount);
   std::size_t maxDigits = 0;
   for (std::size_t i = 0; i < operandsCount; ++i) {
-    strOperands[i] = std::to_string(problem.operands[i]);
-    maxDigits = std::max(maxDigits, strOperands[i].size());
+    strOperands.at(i) = std::to_string(problem.operands.at(i));
+    maxDigits = std::max(maxDigits, strOperands.at(i).size());
   }
 
   for (auto& strOperand : strOperands) {
@@ -47,7 +47,7 @@ performOperation2(const aoc25::day6::Problem& problem)
   for (std::size_t digitIndex = 0; digitIndex < maxDigits; ++digitIndex) {
     std::string numberStr{};
     for (std::size_t i = 0; i < operandsCount; ++i) {
-      const auto ch = strOperands[i][maxDigits - digitIndex - 1];
+      const auto ch = strOperands.at(i).at(maxDigits - digitIndex - 1);
       if (ch != 'x') {
         numberStr += ch;
       }

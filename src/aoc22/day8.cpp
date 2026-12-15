@@ -11,7 +11,7 @@ std::pair<std::size_t, std::size_t>
 solve(const Grid& grid)
 {
   const std::size_t height = grid.size();
-  const std::size_t width = grid[0].size();
+  const std::size_t width = grid.at(0).size();
   const std::size_t edges = (2 * height) + (2 * (width - 2));
 
   enum class Direction : std::uint8_t
@@ -56,7 +56,7 @@ solve(const Grid& grid)
         [w, h, &grid, &getSearchPattern](Direction dir) {
           auto hCurr = h;
           auto wCurr = w;
-          const auto tree = grid[hCurr][wCurr];
+          const auto tree = grid.at(hCurr).at(wCurr);
           auto searchPattern = getSearchPattern(hCurr, wCurr, dir);
           std::size_t score = 0;
           bool isVisible = true;
@@ -64,7 +64,7 @@ solve(const Grid& grid)
             hCurr += static_cast<std::size_t>(searchPattern.incH);
             wCurr += static_cast<std::size_t>(searchPattern.incW);
             ++score;
-            if (grid[hCurr][wCurr] >= tree) {
+            if (grid.at(hCurr).at(wCurr) >= tree) {
               isVisible = false;
               break;
             }

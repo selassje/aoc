@@ -50,12 +50,12 @@ readInput(const std::string_view path)
     if (line.empty()) {
       input.push_back(monkey);
       monkey.worryLevels.clear();
-    } else if (words[0] == "Starting") {
+    } else if (words.at(0) == "Starting") {
       for (std::size_t i = 2; i < words.size(); ++i) {
-        monkey.worryLevels.push_back(toULL(words[i]));
+        monkey.worryLevels.push_back(toULL(words.at(i)));
       }
 
-    } else if (words[0] == "Operation:") {
+    } else if (words.at(0) == "Operation:") {
       auto getOperand =
         [&toULL](const std::string& word) -> aoc22::day11::Operand {
         if (word == "old") {
@@ -64,16 +64,16 @@ readInput(const std::string_view path)
         return aoc22::day11::Literal{ toULL(word) };
       };
 
-      monkey.operation.op1 = getOperand(words[3]);
-      monkey.operation.op2 = getOperand(words[5]); // NOLINT
+      monkey.operation.op1 = getOperand(words.at(3));
+      monkey.operation.op2 = getOperand(words.at(5)); // NOLINT
 
-      monkey.operation.type = words[4] == "+" ? Add : Multiply;
+      monkey.operation.type = words.at(4) == "+" ? Add : Multiply;
 
-    } else if (words[0] == "Test:") {
+    } else if (words.at(0) == "Test:") {
       monkey.divisionTest = toULL(words.back());
-    } else if (words[0] == "If" && words[1] == "true:") {
+    } else if (words.at(0) == "If" && words.at(1) == "true:") {
       monkey.nextMonkeyTestPass = toULL(words.back());
-    } else if (words[0] == "If" && words[1] == "false:") {
+    } else if (words.at(0) == "If" && words.at(1) == "false:") {
       monkey.nextMonkeyTestFail = toULL(words.back());
     }
   }

@@ -23,29 +23,29 @@ readInput(std::string_view path)
   FileReader fileReader{ path };
   std::vector<std::string> lines{};
   while (const auto& line = fileReader.readLine()) {
-    if ((*line)[0] == '+' || (*line)[0] == '*') {
+    if (line->at(0) == '+' || line->at(0) == '*') {
       const auto rawOperations =
         inputs::parseStringDynamic<unsigned char>(*line);
       for (std::size_t i = 0; i < rawOperations.size(); ++i) {
-        if (rawOperations[i] == '+') {
-          input[i].operation = Add;
+        if (rawOperations.at(i) == '+') {
+          input.at(i).operation = Add;
         } else {
-          input[i].operation = Multiply;
+          input.at(i).operation = Multiply;
         }
       }
       std::size_t operatorCount = 0;
       for (std::size_t i = 0; i < line->size(); ++i) {
-        if ((*line)[i] == '+' || (*line)[i] == '*') {
+        if (line->at(i) == '+' || line->at(i) == '*') {
           bool foundSpace = false;
 
           for (const auto& l : lines) {
-            if (l[i] == ' ') {
+            if (l.at(i) == ' ') {
               foundSpace = true;
               break;
             }
           }
           if (foundSpace) {
-            input[operatorCount].alignment = aoc25::day6::Alignment::Right;
+            input.at(operatorCount).alignment = aoc25::day6::Alignment::Right;
           }
           ++operatorCount;
         }
@@ -59,7 +59,7 @@ readInput(std::string_view path)
         }
       }
       for (std::size_t i = 0; i < numbers.size(); ++i) {
-        input[i].operands.push_back(numbers[i]);
+        input.at(i).operands.push_back(numbers.at(i));
       }
       lines.push_back(*line);
     }

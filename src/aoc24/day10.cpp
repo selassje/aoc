@@ -49,7 +49,7 @@ getTrailHeadScoreAndRating(Point start, const Input& input)
 {
 
   std::size_t rating = 0;
-  const auto size = Size{ input.size(), input[0].size() };
+  const auto size = Size{ input.size(), input.at(0).size() };
   std::deque<Point> toBeVisitedPoints{ start };
   std::set<Point> topsReached{};
 
@@ -57,10 +57,10 @@ getTrailHeadScoreAndRating(Point start, const Input& input)
     const auto point = toBeVisitedPoints.front();
     toBeVisitedPoints.pop_front();
     for (const auto& neighbour : getNeighbours(point, size)) {
-      if (static_cast<unsigned char>(input[point.y][point.x]) + 1 ==
-          static_cast<unsigned char>(input[neighbour.y][neighbour.x])) {
+      if (static_cast<unsigned char>(input.at(point.y).at(point.x)) + 1 ==
+          static_cast<unsigned char>(input.at(neighbour.y).at(neighbour.x))) {
         constexpr static auto maxHeight = static_cast<std::byte>(9);
-        if (input[neighbour.y][neighbour.x] == maxHeight) {
+        if (input.at(neighbour.y).at(neighbour.x) == maxHeight) {
           ++rating;
           topsReached.insert(neighbour);
         } else {
@@ -79,10 +79,10 @@ solve(const Input& input)
 {
   std::size_t part1 = 0;
   std::size_t part2 = 0;
-  const auto size = Size{ input.size(), input[0].size() };
+  const auto size = Size{ input.size(), input.at(0).size() };
   for (std::size_t y = 0; y < size.height; ++y) {
     for (std::size_t x = 0; x < size.width; ++x) {
-      if (input[y][x] == static_cast<std::byte>(0)) {
+      if (input.at(y).at(x) == static_cast<std::byte>(0)) {
         const auto& [score, rating] =
           getTrailHeadScoreAndRating({ x, y }, input);
         part1 += score;

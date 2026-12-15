@@ -32,7 +32,7 @@ getDiskMap(Input input)
   DiskMap map{};
   std::size_t id = 0;
   for (std::size_t i = 0; i < input.size(); ++i) {
-    const auto size = static_cast<std::size_t>(input[i]);
+    const auto size = static_cast<std::size_t>(input.at(i));
     if (size != 0) {
       if (i % 2 == 0) {
         map.emplace_back(File{ id, size });
@@ -92,18 +92,18 @@ defragment(Input input)
       --nextFileIndex;
       continue;
     }
-    if (diskMap[nextEmptyIndex].index() == 0 ||
-        std::get<Empty>(diskMap[nextEmptyIndex]).size == 0) {
+    if (diskMap.at(nextEmptyIndex).index() == 0 ||
+        std::get<Empty>(diskMap.at(nextEmptyIndex)).size == 0) {
       ++nextEmptyIndex;
       continue;
     }
-    if (diskMap[nextFileIndex].index() == 1 ||
-        std::get<File>(diskMap[nextFileIndex]).size == 0) {
+    if (diskMap.at(nextFileIndex).index() == 1 ||
+        std::get<File>(diskMap.at(nextFileIndex)).size == 0) {
       --nextFileIndex;
       continue;
     }
-    auto& empty = std::get<Empty>(diskMap[nextEmptyIndex]);
-    auto& file = std::get<File>(diskMap[nextFileIndex]);
+    auto& empty = std::get<Empty>(diskMap.at(nextEmptyIndex));
+    auto& file = std::get<File>(diskMap.at(nextFileIndex));
     const std::size_t size = [&]() {
       if constexpr (moveOnlyWholeFiles) {
         return file.size;
@@ -118,7 +118,7 @@ defragment(Input input)
       if (file.size != 0) {
         nextFileIndex++;
       } else {
-        diskMap[nextFileIndex] = Empty{ size };
+        diskMap.at(nextFileIndex) = Empty{ size };
       }
       auto it = diskMap.begin();
       std::advance(it, nextEmptyIndex);

@@ -10,6 +10,8 @@
 
 namespace aoc23::day3 {
 
+namespace {
+
 struct Position
 {
   std::size_t x;
@@ -30,15 +32,13 @@ struct GearInfo
   std::size_t partNumberCount{ 0 };
 };
 
-namespace {
-
 auto
 parseInput(const Input& input)
 {
   std::vector<Number> numbers{};
-  const auto width = input[0].size();
+  const auto width = input.at(0).size();
   for (std::size_t y = 0; y < input.size(); ++y) {
-    const auto& line = input[y];
+    const auto& line = input.at(y);
     std::optional<std::size_t> startX = std::nullopt;
     auto getValue = [&](const std::size_t endX) -> Number {
       const auto subStr = line.substr(*startX, endX - *startX + 1);
@@ -47,7 +47,7 @@ parseInput(const Input& input)
     };
 
     for (std::size_t x = 0; x < width; ++x) {
-      if (0 != std::isdigit(line[x])) {
+      if (0 != std::isdigit(line.at(x))) {
         if (!startX) {
           startX = x;
         }
@@ -71,14 +71,14 @@ Result
 solve(const Input& input)
 {
   const auto height = input.size();
-  const auto width = input[0].size();
+  const auto width = input.at(0).size();
 
   std::size_t part1 = 0;
   auto getSymbol = [&](const Position& position) {
     if (position.x >= width || position.y >= height) {
       return '.';
     }
-    return input[position.y][position.x];
+    return input.at(position.y).at(position.x);
   };
 
   std::map<Position, GearInfo> gearInfoMap{};

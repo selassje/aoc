@@ -82,14 +82,14 @@ readInput(const std::string_view path)
   while (std::getline(ifs, line)) {
     if (!line.empty()) {
       if (line.starts_with("seeds")) {
-        const auto seedsStr = split(line, ':')[1];
+        const auto seedsStr = split(line, ':').at(1);
         input.seeds = readNumbers(seedsStr.substr(1));
       } else {
         auto& map = getMap(line);
         while (std::getline(ifs, line)) {
           if (!line.empty()) {
             const auto numbers = readNumbers(line);
-            const Range range{ numbers[0], numbers[1], numbers[2] };
+            const Range range{ numbers.at(0), numbers.at(1), numbers.at(2) };
             map.push_back(range);
           } else {
             break;

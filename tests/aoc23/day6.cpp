@@ -55,7 +55,7 @@ readInput(const std::string_view path)
   std::vector<std::size_t> recordDistances{};
   std::vector<std::size_t> times{};
   while (std::getline(ifs, line)) {
-    const auto numberStr = split(line, ':')[1];
+    const auto numberStr = split(line, ':').at(1);
     if (line.starts_with("Time:")) {
       times = readNumbers(numberStr);
     } else {
@@ -64,7 +64,7 @@ readInput(const std::string_view path)
   }
   Input input{};
   for (std::size_t i = 0; i < recordDistances.size(); ++i) {
-    input.emplace_back(recordDistances[i], times[i]);
+    input.emplace_back(recordDistances.at(i), times.at(i));
   }
   return input;
 }

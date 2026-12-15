@@ -51,13 +51,13 @@ readInput(const std::string_view path)
   std::string line{};
   Input input{};
   while (std::getline(ifs, line)) {
-    HandBid handBid{};
+    HandBid handBid;
     std::istringstream iss{ line };
     std::string handStr{};
     iss >> handStr;
     assert(handStr.size() == 5);
     for (std::size_t i = 0; i < handStr.size(); ++i) {
-      handBid.hand[i] = charToCard(handStr[i]);
+      handBid.hand.at(i) = charToCard(handStr.at(i));
     }
     iss >> handBid.bid;
     input.push_back(handBid);

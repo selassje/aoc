@@ -4,7 +4,7 @@ import std;
 
 export namespace aoc26::day4 {
 
-enum class Color
+enum class Color : std::uint8_t
 {
   Red,
   Green,

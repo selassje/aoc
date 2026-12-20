@@ -17,5 +17,6 @@ constexpr std::string_view INPUT = R"(@INPUTS_DAY3_INPUT@)";
 namespace inputs::day4 {
 constexpr std::string_view INPUT = R"(@INPUTS_DAY4_INPUT@)";
 constexpr std::string_view EXAMPLE = R"(@INPUTS_DAY4_EXAMPLE@)";
+constexpr std::string_view EXAMPLE_2 = R"(@INPUTS_DAY4_EXAMPLE2@)";
 }
 #endif

@@ -66,11 +66,19 @@ TEST_CASE("Aoc26 Day4 Example", "[AoC26_Day4]")
   REQUIRE(part1 == 16);
 }
 
+TEST_CASE("Aoc26 Day4 Example2", "[AoC26_Day4]")
+{
+  const auto input = readInput(inputs::day4::EXAMPLE_2);
+  const auto [_, part2] = aoc26::day4::solve(input);
+  REQUIRE(part2 == 16);
+}
+
 TEST_CASE("Aoc26 Day4 Input", "[AoC26_Day4]")
 {
   const auto input = readInput(inputs::day4::INPUT);
-  const auto [part1, _] = aoc26::day4::solve(input);
+  const auto [part1, part2] = aoc26::day4::solve(input);
   REQUIRE(part1 == 7928);
+  REQUIRE(part2 == 1844);
 }
 
 }

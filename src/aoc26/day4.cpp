@@ -35,31 +35,7 @@ isCycle(const Barcode& barcode, std::size_t cycleLength)
   }
   return true;
 }
-/*
-bool
-isCycle(const Barcode& barcode, const Barcode& cycle)
-{
-  const auto cycleLength = cycle.size();
-  const auto barcodeLength = barcode.size();
-  const auto cycleCount = barcodeLength / cycleLength;
 
-  for (std::size_t cycleIndex = 0; cycleIndex < cycleCount; ++cycleIndex) {
-    const auto cycleStart = barcode.begin() + cycleIndex * cycleLength;
-    const auto cycleEnd = cycleStart + cycleLength;
-    if (!std::equal(cycleStart,
-                    cycleEnd,
-                    cycleIndex.begin(),
-                    cycleIndex.end(),
-                    [](const Color& a, const Color& b) {
-                      return a == b || a == Unknown || b == Unknown;
-                    })) {
-      return false;
-    }
-  }
-
-  return true;
-}
-*/
 std::uint64_t
 minPrintCost(const aoc26::day4::Barcode& barcode)
 {
@@ -69,7 +45,7 @@ minPrintCost(const aoc26::day4::Barcode& barcode)
   if (unknownCount >= length - 1) {
     return 1;
   }
-  for (std::size_t cycleLength = 1; cycleLength < length ; ++cycleLength) {
+  for (std::size_t cycleLength = 1; cycleLength < length; ++cycleLength) {
     if (isCycle(barcode, cycleLength)) {
       return cycleLength;
     }
@@ -86,11 +62,12 @@ solve(const Input& input)
 {
   Result result{};
   std::uint64_t part1 = 0;
+  Barcode combinedBarcode{};
   for (const auto& barcode : input) {
-    const auto minCost = minPrintCost(barcode);
-    part1 += minCost;
+    part1 += minPrintCost(barcode);
+    std::ranges::copy(barcode, std::back_inserter(combinedBarcode));
   }
-  return { part1, 0 };
+  return { part1, minPrintCost(combinedBarcode) };
 };
 
 }

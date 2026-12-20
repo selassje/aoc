@@ -1,15 +1,22 @@
 module aoc26.day5;
 
 using aoc26::day5::Button;
+using aoc26::day5::Input;
 
 using aoc26::day5::Append;
+using aoc26::day5::Backspace;
 using aoc26::day5::Divide;
 using aoc26::day5::Multiply;
 using aoc26::day5::Octal;
 using aoc26::day5::Replace;
-using aoc26::day5::Backspace;
 
 namespace {
+
+constexpr std::size_t MAX_PRESSES = 3;
+
+using PressesToValues =
+  std::array<std::set<std::uint64_t>, MAX_PRESSES + 1>;
+using ValuesMap = std::map<std::uint64_t, PressesToValues>;
 
 std::uint64_t
 pressButton(std::uint64_t value, const Append& button)
@@ -48,12 +55,14 @@ pressButton(std::uint64_t value, const Replace& button)
   return std::stoull(valueStr);
 }
 
-std::uint64_t pressButton(std::uint64_t value, const Octal&)
+std::uint64_t
+pressButton(std::uint64_t value, const Octal&)
 {
   std::string octalStr = std::format("{:o}", value);
   return std::stoull(octalStr);
 }
-std::uint64_t pressButton(std::uint64_t value, const Backspace&)
+std::uint64_t
+pressButton(std::uint64_t value, const Backspace&)
 {
   auto valueStr = std::to_string(value);
   if (!valueStr.empty()) {
@@ -65,7 +74,54 @@ std::uint64_t pressButton(std::uint64_t value, const Backspace&)
 std::uint64_t
 pressButton(std::uint64_t value, const Button& button)
 {
-  return std::visit([value](const auto& b) { return pressButton(value, b); }, button);
+  return std::visit([value](const auto& b) { return pressButton(value, b); },
+                    button);
+}
+
+std::set<std::uint64_t>
+getAllPossibleValues(const Input &buttons, std::uint64_t value, std::size_t pressesLeft)
+{
+  if (pressesLeft == 0) {
+    return { value };
+  }
+  static ValuesMap valuesMap{};
+  auto getCachedValues =
+    [](std::uint64_t value,
+       std::size_t pressesLeft) -> std::optional<std::set<std::uint64_t>> {
+    if (auto it = valuesMap.find(value); it != valuesMap.end()) {
+      if (!it->second[pressesLeft].empty()) {
+        return it->second[pressesLeft];
+      }
+    }
+    return std::nullopt;
+  };
+  const auto cachedValues = getCachedValues(value, pressesLeft);
+  if (cachedValues) {
+    return *cachedValues;
+  }
+
+  struct State {
+    std::uint64_t value;
+    std::size_t pressesLeft;
+  };
+
+  std::stack<State> states{};
+  states.push({ value, pressesLeft });
+
+  while(!states.empty()) {
+    const auto [currentValue, currentPressesLeft] = states.top();
+
+    if (currentPressesLeft == 0) {
+      states.pop();
+      valuesMap[currentValue][currentPressesLeft].insert(currentValue);
+      continue;
+    }
+    for (const auto& button : buttons) {
+      const auto newValue = pressButton(currentValue, button);
+      states.push({ newValue, currentPressesLeft - 1 });
+    }
+  }
+  return valuesMap[value][pressesLeft];
 }
 }
 
@@ -74,8 +130,7 @@ namespace aoc26::day5 {
 Result
 solve(const Input& input)
 {
-  pressButton(0,input[0]);
-  return {};
+  const auto part1 = getAllPossibleValues(input, 0, MAX_PRESSES).size();
+  return {part1, part1};
 }
-
 }

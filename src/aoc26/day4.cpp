@@ -9,27 +9,17 @@ namespace {
 bool
 isCycle(const Barcode& barcode, std::size_t cycleLength)
 {
-
-  const auto barcodeLength = barcode.size();
-  const auto maxCyclesCount = (barcodeLength / cycleLength) + 1;
-
-  for (std::size_t colorIndex = 0; colorIndex < cycleLength; ++colorIndex) {
-    std::optional<Color> firstNonUnkownColor{ std::nullopt };
-    for (std::size_t cycleIndex = 0; cycleIndex < maxCyclesCount;
-         ++cycleIndex) {
-      const auto barcodeIndex = (cycleIndex * cycleLength) + colorIndex;
-      if (barcodeIndex >= barcodeLength) {
-        break;
+  for (std::size_t start = 0; start < cycleLength; ++start) {
+    std::optional<Color> expected;
+    for (std::size_t i = start; i < barcode.size(); i += cycleLength) {
+      const auto color = barcode.at(i);
+      if (color == Unknown) {
+        continue;
       }
-      const auto& barcodeColor = barcode[barcodeIndex];
-      if (firstNonUnkownColor) {
-        if (barcodeColor != Unknown && barcodeColor != *firstNonUnkownColor) {
-          return false;
-        }
-      } else {
-        if (barcodeColor != Unknown) {
-          firstNonUnkownColor = barcodeColor;
-        }
+      if (!expected) {
+        expected = color;
+      } else if (color != *expected) {
+        return false;
       }
     }
   }
@@ -37,20 +27,15 @@ isCycle(const Barcode& barcode, std::size_t cycleLength)
 }
 
 std::uint64_t
-minPrintCost(const aoc26::day4::Barcode& barcode)
+minPrintCost(const Barcode& barcode)
 {
-  const auto length = barcode.size();
-  const auto unknownCount =
-    static_cast<decltype(length)>(std::ranges::count(barcode, Unknown));
-  if (unknownCount >= length - 1) {
-    return 1;
-  }
-  for (std::size_t cycleLength = 1; cycleLength < length; ++cycleLength) {
+  for (std::size_t cycleLength = 1; cycleLength < barcode.size();
+       ++cycleLength) {
     if (isCycle(barcode, cycleLength)) {
       return cycleLength;
     }
   }
-  return length;
+  return barcode.size();
 }
 
 }
@@ -60,14 +45,13 @@ namespace aoc26::day4 {
 Result
 solve(const Input& input)
 {
-  Result result{};
   std::uint64_t part1 = 0;
   Barcode combinedBarcode{};
   for (const auto& barcode : input) {
     part1 += minPrintCost(barcode);
-    std::ranges::copy(barcode, std::back_inserter(combinedBarcode));
+    combinedBarcode.append_range(barcode);
   }
   return { part1, minPrintCost(combinedBarcode) };
-};
+}
 
 }

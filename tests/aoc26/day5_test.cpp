@@ -23,7 +23,7 @@ parseNumber(std::string_view text)
   std::uint64_t value{};
   const auto* const end = std::to_address(text.end());
   const auto result = std::from_chars(text.data(), end, value);
-  if (!result || result.ptr != end) {
+  if (std::make_error_code(result.ec) || result.ptr != end) {
     throw std::runtime_error("Invalid number in button: " + std::string(text));
   }
   return value;

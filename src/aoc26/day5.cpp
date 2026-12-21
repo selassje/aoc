@@ -86,6 +86,9 @@ getAllPossibleValues(const Input& buttons,
   if (pressesLeft == 0) {
     return { value };
   }
+
+  valuesMap[value].resize(pressesLeft + 1);
+
   auto getCachedValues =
     [&](std::uint64_t value,
         std::size_t pressesLeft) -> std::set<std::uint64_t> {
@@ -152,9 +155,23 @@ Result
 solve(const Input& input)
 {
   ValuesMap valuesMap{};
-  const auto possibleValues = getAllPossibleValues(input, 0, 3, valuesMap);
+  auto possibleValues = getAllPossibleValues(input, 0, 3, valuesMap);
   const auto part1 =
     std::accumulate(possibleValues.begin(), possibleValues.end(), 0ULL);
-  return { part1, part1 };
+  possibleValues.clear();
+  std::size_t currentPresses = 0;
+  while (true) {
+    ++currentPresses;
+    const auto nextPossibleValues =
+      getAllPossibleValues(input, 0, currentPresses, valuesMap);
+    if (possibleValues.size() != nextPossibleValues.size()) {
+      possibleValues = nextPossibleValues;
+    } else {
+      break;
+    }
+  }
+  const auto part2 =
+    std::accumulate(possibleValues.begin(), possibleValues.end(), 0ULL);
+  return { part1, part2 };
 }
 }

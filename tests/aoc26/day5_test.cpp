@@ -93,3 +93,10 @@ TEST_CASE("Aoc26 Day5 Example", "[AoC26_Day5]")
   const auto [part1, _] = aoc26::day5::solve(input);
   REQUIRE(part1 == 4268);
 }
+
+TEST_CASE("Aoc26 Day5 Input", "[AoC26_Day5]")
+{
+  const auto input = readInput(inputs::day5::INPUT);
+  const auto [part1, _] = aoc26::day5::solve(input);
+  REQUIRE(part1 == 19872);
+}

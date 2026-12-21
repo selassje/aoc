@@ -1,3 +1,5 @@
+module;
+#include <numeric>
 module aoc26.day5;
 
 using aoc26::day5::Button;
@@ -87,17 +89,15 @@ getAllPossibleValues(const Input &buttons, std::uint64_t value, std::size_t pres
   static ValuesMap valuesMap{};
   auto getCachedValues =
     [](std::uint64_t value,
-       std::size_t pressesLeft) -> std::optional<std::set<std::uint64_t>> {
+       std::size_t pressesLeft) -> std::set<std::uint64_t> {
     if (auto it = valuesMap.find(value); it != valuesMap.end()) {
-      if (!it->second[pressesLeft].empty()) {
         return it->second[pressesLeft];
-      }
     }
-    return std::nullopt;
+    return {};
   };
-  const auto cachedValues = getCachedValues(value, pressesLeft);
-  if (cachedValues) {
-    return *cachedValues;
+  auto cachedValues = getCachedValues(value, pressesLeft);
+  if (!cachedValues.empty()) {
+    return cachedValues;
   }
 
   struct State {
@@ -116,10 +116,25 @@ getAllPossibleValues(const Input &buttons, std::uint64_t value, std::size_t pres
       valuesMap[currentValue][currentPressesLeft].insert(currentValue);
       continue;
     }
+    bool allChildrenProcessed = true;
+    std::set<std::uint64_t> currentValues{};
     for (const auto& button : buttons) {
       const auto newValue = pressButton(currentValue, button);
-      states.push({ newValue, currentPressesLeft - 1 });
+      if(  valuesMap[newValue][currentPressesLeft - 1].empty()) {
+        allChildrenProcessed = false;
+        states.push({ newValue, currentPressesLeft - 1 });
+      } else {
+        currentValues.insert(valuesMap[newValue][currentPressesLeft - 1].begin(),
+                             valuesMap[newValue][currentPressesLeft - 1].end());
+      }
     }
+
+    if (allChildrenProcessed) {
+      states.pop();
+      valuesMap[currentValue][currentPressesLeft].insert(currentValues.begin(),
+                                                          currentValues.end());
+    }
+
   }
   return valuesMap[value][pressesLeft];
 }
@@ -130,7 +145,8 @@ namespace aoc26::day5 {
 Result
 solve(const Input& input)
 {
-  const auto part1 = getAllPossibleValues(input, 0, MAX_PRESSES).size();
+  const auto possibleValues = getAllPossibleValues(input, 0, MAX_PRESSES);
+  const auto part1 = std::accumulate (possibleValues.begin(), possibleValues.end(), 0ULL);
   return {part1, part1};
 }
 }

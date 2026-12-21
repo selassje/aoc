@@ -14,10 +14,7 @@ using aoc26::day5::Replace;
 
 namespace {
 
-constexpr std::size_t MAX_PRESSES = 3;
-
-using PressesToValues =
-  std::array<std::set<std::uint64_t>, MAX_PRESSES + 1>;
+using PressesToValues = std::vector<std::set<std::uint64_t>>;
 using ValuesMap = std::map<std::uint64_t, PressesToValues>;
 
 std::uint64_t
@@ -81,16 +78,19 @@ pressButton(std::uint64_t value, const Button& button)
 }
 
 std::set<std::uint64_t>
-getAllPossibleValues(const Input &buttons, std::uint64_t value, std::size_t pressesLeft, ValuesMap& valuesMap)
+getAllPossibleValues(const Input& buttons,
+                     std::uint64_t value,
+                     std::size_t pressesLeft,
+                     ValuesMap& valuesMap)
 {
   if (pressesLeft == 0) {
     return { value };
   }
   auto getCachedValues =
     [&](std::uint64_t value,
-       std::size_t pressesLeft) -> std::set<std::uint64_t> {
+        std::size_t pressesLeft) -> std::set<std::uint64_t> {
     if (auto it = valuesMap.find(value); it != valuesMap.end()) {
-        return it->second[pressesLeft];
+      return it->second[pressesLeft];
     }
     return {};
   };
@@ -99,7 +99,8 @@ getAllPossibleValues(const Input &buttons, std::uint64_t value, std::size_t pres
     return cachedValues;
   }
 
-  struct State {
+  struct State
+  {
     std::uint64_t value;
     std::size_t pressesLeft;
   };
@@ -107,11 +108,12 @@ getAllPossibleValues(const Input &buttons, std::uint64_t value, std::size_t pres
   std::stack<State> states{};
   states.push({ value, pressesLeft });
 
-  while(!states.empty()) {
+  while (!states.empty()) {
     const auto [currentValue, currentPressesLeft] = states.top();
 
     if (currentPressesLeft == 0) {
       states.pop();
+      valuesMap[currentValue].resize(currentPressesLeft + 1);
       valuesMap[currentValue][currentPressesLeft].insert(currentValue);
       continue;
     }
@@ -119,24 +121,26 @@ getAllPossibleValues(const Input &buttons, std::uint64_t value, std::size_t pres
     std::set<std::uint64_t> currentValues{};
     for (const auto& button : buttons) {
       auto newValue = pressButton(currentValue, button);
-      if (newValue >= 10000UL) { 
-      //  newValue  = currentValue;
+      if (newValue >= 10000UL) {
+        newValue = currentValue;
       }
-      if(  valuesMap[newValue][currentPressesLeft - 1].empty()) {
+      valuesMap[newValue].resize(pressesLeft + 1);
+      if (valuesMap[newValue][currentPressesLeft - 1].empty()) {
         allChildrenProcessed = false;
         states.push({ newValue, currentPressesLeft - 1 });
       } else {
-        currentValues.insert(valuesMap[newValue][currentPressesLeft - 1].begin(),
-                             valuesMap[newValue][currentPressesLeft - 1].end());
+        currentValues.insert(
+          valuesMap[newValue][currentPressesLeft - 1].begin(),
+          valuesMap[newValue][currentPressesLeft - 1].end());
       }
     }
 
     if (allChildrenProcessed) {
       states.pop();
+      valuesMap[currentValue].resize(currentPressesLeft + 1);
       valuesMap[currentValue][currentPressesLeft].insert(currentValues.begin(),
-                                                          currentValues.end());
+                                                         currentValues.end());
     }
-
   }
   return valuesMap[value][pressesLeft];
 }
@@ -146,10 +150,11 @@ namespace aoc26::day5 {
 
 Result
 solve(const Input& input)
-{ 
+{
   ValuesMap valuesMap{};
-  const auto possibleValues = getAllPossibleValues(input, 0, MAX_PRESSES, valuesMap);
-  const auto part1 = std::accumulate (possibleValues.begin(), possibleValues.end(), 0ULL);
-  return {part1, part1};
+  const auto possibleValues = getAllPossibleValues(input, 0, 3, valuesMap);
+  const auto part1 =
+    std::accumulate(possibleValues.begin(), possibleValues.end(), 0ULL);
+  return { part1, part1 };
 }
 }

@@ -61,7 +61,7 @@ std::optional<std::int64_t>
 scaleOf(Coordinates step, Coordinates target)
 {
   std::optional<std::int64_t> scale{};
-  for (const auto [from, to] :
+  for (const auto& [from, to] :
        { std::pair{ step.x, target.x }, std::pair{ step.y, target.y } }) {
     if (from == 0) {
       if (to != 0) {

@@ -6,6 +6,8 @@
 import aoc26.day6;
 import std;
 
+using aoc26::day6::Coordinates;
+using aoc26::day6::FixedLight;
 using aoc26::day6::Input;
 using aoc26::day6::Light;
 
@@ -38,9 +40,9 @@ parseLight(std::string_view line)
 }
 
 auto
-readInput(std::string_view path)
+readLights(std::string_view path)
 {
-  Input input{};
+  std::vector<Light> input{};
   auto fileReader = inputs::FileReader{ path };
   while (auto line = fileReader.readLine()) {
     if (!line->empty()) {
@@ -53,23 +55,54 @@ readInput(std::string_view path)
   return input;
 }
 
+Input
+readInput(std::string_view path,
+          const std::array<FixedLight, 3>& fixedLights,
+          std::uint64_t queriedId)
+{
+  return { .lights = readLights(path),
+           .fixedLights = fixedLights,
+           .queriedId = queriedId };
+}
+
+constexpr std::array<FixedLight, 3> EXAMPLE_FIXED_LIGHTS{ {
+  { .id = 1, .coordinates = { .x = 11, .y = 20 } },
+  { .id = 2, .coordinates = { .x = 10, .y = 22 } },
+  { .id = 3, .coordinates = { .x = 12, .y = 20 } },
+} };
+
+constexpr std::array<FixedLight, 3> INPUT_FIXED_LIGHTS{ {
+  { .id = 1, .coordinates = { .x = 47, .y = 30 } },
+  { .id = 2, .coordinates = { .x = 29, .y = 59 } },
+  { .id = 3, .coordinates = { .x = 56, .y = 35 } },
+} };
+
 }
 
 TEST_CASE("Aoc26 Day6 Parsing", "[AoC26_Day6]")
 {
-  const auto input = readInput(inputs::day6::EXAMPLE);
-  REQUIRE(input.size() == 7);
-  REQUIRE(input.at(0).id == 7);
-  REQUIRE(input.at(0).neighbors == std::vector<std::uint64_t>{ 8 });
-  REQUIRE(input.at(3).id == 5);
-  REQUIRE(input.at(3).neighbors == std::vector<std::uint64_t>{ 7, 6, 2 });
-  REQUIRE(input.at(6).id == 8);
-  REQUIRE(input.at(6).neighbors == std::vector<std::uint64_t>{ 3 });
+  const auto lights = readLights(inputs::day6::EXAMPLE);
+  REQUIRE(lights.size() == 7);
+  REQUIRE(lights.at(0).id == 7);
+  REQUIRE(lights.at(0).neighbors == std::vector<std::uint64_t>{ 8 });
+  REQUIRE(lights.at(3).id == 5);
+  REQUIRE(lights.at(3).neighbors == std::vector<std::uint64_t>{ 7, 6, 2 });
+  REQUIRE(lights.at(6).id == 8);
+  REQUIRE(lights.at(6).neighbors == std::vector<std::uint64_t>{ 3 });
 }
 
 TEST_CASE("Aoc26 Day6 Example", "[AoC26_Day6]")
 {
-  const auto input = readInput(inputs::day6::EXAMPLE);
-  const auto [part1, _] = aoc26::day6::solve(input);
+  const auto input = readInput(inputs::day6::EXAMPLE, EXAMPLE_FIXED_LIGHTS, 7);
+  const auto [part1, part2] = aoc26::day6::solve(input);
   REQUIRE(part1 == 6);
+  REQUIRE(part2 == Coordinates{ .x = 12, .y = 22 });
+}
+
+TEST_CASE("Aoc26 Day6 Input", "[AoC26_Day6]")
+{
+  const auto input = readInput(inputs::day6::INPUT, INPUT_FIXED_LIGHTS, 2026);
+  const auto [part1, part2] = aoc26::day6::solve(input);
+  REQUIRE(part1 == 596);
+  REQUIRE(part2 == Coordinates{ .x = 46, .y = 58 });
 }

@@ -145,3 +145,10 @@ TEST_CASE("Aoc26 Day7 Input Parsing", "[AoC26_Day7]")
 {
   REQUIRE(readInput(inputs::day7::INPUT).size() == 801);
 }
+
+TEST_CASE("Aoc26 Day7 Input", "[AoC26_Day7]")
+{
+  const auto input = readInput(inputs::day7::INPUT);
+  const auto [part1, _] = aoc26::day7::solve(input);
+  REQUIRE(part1 == Coordinates{ .x = 17140, .y = 14715 });
+}

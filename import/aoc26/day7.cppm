@@ -42,7 +42,7 @@ struct Coordinates
 struct Result
 {
   Coordinates part1;
-  std::uint64_t part2;
+  Coordinates part2;
 };
 
 Result

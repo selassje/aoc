@@ -93,3 +93,9 @@ TEST_CASE("Aoc26 Day9 Input Parsing", "[AoC26_Day9]")
     return row.size() == input.front().size();
   }));
 }
+
+TEST_CASE("Aoc26 Day9 Input", "[AoC26_Day9]")
+{
+  const auto [part1, _] = aoc26::day9::solve(readInput(inputs::day9::INPUT));
+  REQUIRE(part1 == 7949369805);
+}

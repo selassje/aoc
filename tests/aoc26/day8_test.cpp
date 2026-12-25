@@ -62,8 +62,9 @@ TEST_CASE("Aoc26 Day8 Parsing", "[AoC26_Day8]")
 TEST_CASE("Aoc26 Day8 Example", "[AoC26_Day8]")
 {
   const auto input = readInput(inputs::day8::EXAMPLE);
-  const auto [part1, _] = aoc26::day8::solve(input);
+  const auto [part1, part2] = aoc26::day8::solve(input);
   REQUIRE(part1 == "dceacbed");
+  REQUIRE(part2 == "edebcaac");
 }
 
 TEST_CASE("Aoc26 Day8 Input Parsing", "[AoC26_Day8]")
@@ -77,6 +78,7 @@ TEST_CASE("Aoc26 Day8 Input Parsing", "[AoC26_Day8]")
 TEST_CASE("Aoc26 Day8 Input", "[AoC26_Day8]")
 {
   const auto input = readInput(inputs::day8::INPUT);
-  const auto [part1, _] = aoc26::day8::solve(input);
+  const auto [part1, part2] = aoc26::day8::solve(input);
   REQUIRE(part1 == "hnnrsmtrnbhrpsmh");
+  REQUIRE(part2 == "shmtrnbpprhmtbps");
 }

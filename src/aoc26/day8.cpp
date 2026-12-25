@@ -32,7 +32,7 @@ inverseTriangular(std::uint64_t value)
 char
 letterAt(const std::string& seed, std::uint64_t position)
 {
-  const auto seedLength = static_cast<std::uint64_t>(seed.size());
+  const std::uint64_t seedLength = seed.size();
   while (position >= seedLength) {
     const auto step = inverseTriangular(position - seedLength) + 1;
     const auto offset = position - seedLength - triangular(step - 1);

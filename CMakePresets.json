@@ -15,9 +15,7 @@
       "cacheVariables": {
         "CMAKE_BUILD_TYPE":"Debug",
         "ENABLE_TESTS": "ON",
-        "CMAKE_EXPORT_COMPILE_COMMANDS": "ON",
-        "CMAKE_EXPERIMENTAL_CXX_IMPORT_STD":"f35a9ac6-8463-4d38-8eec-5d6008153e7d",
-        "CMAKE_CXX_MODULE_STD": "ON"
+        "CMAKE_EXPORT_COMPILE_COMMANDS": "ON"
       }
     },
     {
@@ -46,9 +44,6 @@
     {
       "name": "dev_ninja_clang-win",
       "inherits" : "dev_ninja",
-      "cacheVariables": {
-        "CMAKE_CXX_MODULE_STD": "OFF"
-      },
       "environment": {
         "CXX": "clang++",
         "CC": "clang"
@@ -65,8 +60,7 @@
       "inherits" : "dev_ninja",
       "cacheVariables": {
         "ENABLE_TESTS": "ON",
-        "CMAKE_EXPORT_COMPILE_COMMANDS": "ON",
-        "CMAKE_CXX_MODULE_STD": "OFF"
+        "CMAKE_EXPORT_COMPILE_COMMANDS": "ON"
       },
       "condition": {
         "type": "equals",
@@ -186,9 +180,7 @@
       "name": "dev_vs_msvc",
       "generator": "Visual Studio 18 2026",
       "cacheVariables": {
-        "ENABLE_TESTS": "ON",
-        "CMAKE_CXX_MODULE_STD": "OFF",
-        "CMAKE_EXPERIMENTAL_CXX_IMPORT_STD":"f35a9ac6-8463-4d38-8eec-5d6008153e7d"
+        "ENABLE_TESTS": "ON"
       },
       "condition": {
        "type": "equals",

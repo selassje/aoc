@@ -292,11 +292,12 @@ private:
 const Shape&
 shapeOf(Tile tile)
 {
-  const auto* const shape = std::ranges::find(SHAPES, tile, &Shape::tile);
-  if (shape == SHAPES.end()) {
-    throw std::invalid_argument("Tile is not a trace");
+  for (const auto& shape : SHAPES) {
+    if (shape.tile == tile) {
+      return shape;
+    }
   }
-  return *shape;
+  throw std::invalid_argument("Tile is not a trace");
 }
 
 auto&

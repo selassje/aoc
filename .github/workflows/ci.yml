@@ -94,7 +94,7 @@ jobs:
           toolset: ${{env.MSVC_VER}}
         if: ${{ matrix.os == 'windows-latest'}}
       - name: Show MSVC version
-        run: cl 2>&1 | Select-Object -First 1
+        run: Write-Output "VCToolsVersion=$env:VCToolsVersion"
         if: ${{ matrix.os == 'windows-latest'}}
       - name: Configure
         run:  cmake -S . -B build -G Ninja 

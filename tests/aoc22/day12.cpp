@@ -46,17 +46,17 @@ readInput(const std::string_view path)
 TEST_CASE("Day12 Example", "[Day12]")
 {
   const auto input = readInput(inputs::day12::EXAMPLE);
-  const auto& [part_1, part_2] = aoc22::day12::solve(input);
-  REQUIRE(part_1 == 31);
-  REQUIRE(part_2 == 29);
+  const auto& [part1, part2] = aoc22::day12::solve(input);
+  REQUIRE(part1 == 31);
+  REQUIRE(part2 == 29);
 }
 
 TEST_CASE("Day12 Input", "[Day12]")
 {
   const auto input = readInput(inputs::day12::INPUT);
-  const auto& [part_1, part_2] = aoc22::day12::solve(input);
-  REQUIRE(part_1 == 370);
-  REQUIRE(part_2 == 363);
+  const auto& [part1, part2] = aoc22::day12::solve(input);
+  REQUIRE(part1 == 370);
+  REQUIRE(part2 == 363);
 }
 
 #ifdef ENABLE_FUZZ_TESTS

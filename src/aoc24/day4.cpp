@@ -11,14 +11,16 @@
 
 namespace {
 
-using Letter = aoc24::day4::Letter;
+using aoc24::day4::Letter;
 using Letters = std::vector<aoc24::day4::Letter>;
 using LettersMatrix = std::vector<Letters>;
 
-constexpr std::array<Letter, 4> XMAS = { Letter::X,
-                                         Letter::M,
-                                         Letter::A,
-                                         Letter::S };
+constexpr std::array<Letter, 4> XMAS = {
+  Letter::X,
+  Letter::M,
+  Letter::A,
+  Letter::S,
+};
 
 std::size_t
 countXMAS(const Letters& letters)
@@ -45,8 +47,7 @@ std::size_t
 countXMASMatrix(const LettersMatrix& matrix)
 {
   const auto rowsCounted = matrix | std::views::transform(countXMAS);
-  return std::accumulate(
-    std::begin(rowsCounted), std::end(rowsCounted), std::size_t{});
+  return std::ranges::fold_left(rowsCounted, std::size_t{}, std::plus{});
 }
 
 auto
@@ -100,16 +101,15 @@ getDiagonals(const LettersMatrix& matrix)
   };
 
   for (std::size_t i = 0; i < w; ++i) {
-    Quarter quarters[] = { // NOLINT
-                           { i, 0, h - 1, 0, false, false },
-                           { w - i - 1, w - 1, 0, h - 1, true, true },
-                           { w - i - 1, w - 1, h - 1, 0, true, false },
-                           { i, 0, 0, h - 1, false, true }
-
+    const std::array quarters{
+      Quarter{ i, 0, h - 1, 0, false, false },
+      Quarter{ w - i - 1, w - 1, 0, h - 1, true, true },
+      Quarter{ w - i - 1, w - 1, h - 1, 0, true, false },
+      Quarter{ i, 0, 0, h - 1, false, true },
     };
 
     for (std::size_t j = 0; j < 4; ++j) {
-      const auto& quarter = quarters[j];
+      const auto& quarter = quarters.at(j);
       std::size_t x = quarter.startX;
       std::size_t y = quarter.startY;
       Letters diagonal{};
@@ -142,7 +142,7 @@ solvePart2(const aoc24::day4::Input& input)
   const auto h = input.size();
   const auto w = input.at(0).size();
 
-  auto get = [&input](std::size_t x, std::size_t y) {
+  auto const get = [&input](std::size_t x, std::size_t y) {
     return input.at(y).at(x);
   };
 

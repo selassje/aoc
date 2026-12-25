@@ -24,7 +24,7 @@ readInput(const std::string_view path)
   Input input{};
 
   std::vector<std::string> words{};
-  auto split = [&words](auto& iss) {
+  auto const split = [&words](auto& iss) {
     words.clear();
     std::copy(std::istream_iterator<std::string>(iss),
               std::istream_iterator<std::string>(),
@@ -53,8 +53,10 @@ readInput(const std::string_view path)
     } else if (words.at(0) == directoryPrefix) {
       record = aoc22::day7::Directory{ .name = words.at(1) };
     } else {
-      record = aoc22::day7::File{ .name = words.at(1),
-                                  .size = std::stoull(words.at(0)) };
+      record = aoc22::day7::File{
+        .name = words.at(1),
+        .size = std::stoull(words.at(0)),
+      };
     }
     input.push_back(record);
   }
@@ -66,15 +68,15 @@ readInput(const std::string_view path)
 TEST_CASE("Day7 Example", "[Day7]")
 {
   const auto input = readInput(inputs::day7::EXAMPLE);
-  const auto& [part_1, part_2] = aoc22::day7::solve(input);
-  REQUIRE(part_1 == 95437);
-  REQUIRE(part_2 == 24933642);
+  const auto& [part1, part2] = aoc22::day7::solve(input);
+  REQUIRE(part1 == 95437);
+  REQUIRE(part2 == 24933642);
 }
 
 TEST_CASE("Day7 Input", "[Day7]")
 {
   const auto input = readInput(inputs::day7::INPUT);
-  const auto& [part_1, part_2] = aoc22::day7::solve(input);
-  REQUIRE(part_1 == 1086293);
-  REQUIRE(part_2 == 366028);
+  const auto& [part1, part2] = aoc22::day7::solve(input);
+  REQUIRE(part1 == 1086293);
+  REQUIRE(part2 == 366028);
 }

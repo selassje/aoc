@@ -16,7 +16,7 @@ enum class HandType : std::uint8_t
   ThreeOfKind = 3,
   TwoPairs = 2,
   OnePair = 1,
-  HighCard = 0
+  HighCard = 0,
 };
 
 using enum HandType;
@@ -30,7 +30,7 @@ getType(const Hand& hand, bool part2)
     ++cardCount.at(static_cast<std::size_t>(card));
   }
   const auto jackOrJokerCount = std::ranges::count(hand, Card::JackOrJoker);
-  auto count = [&cardCount](const std::size_t i) {
+  auto const count = [&cardCount](const std::size_t i) {
     return std::ranges::count(cardCount, i);
   };
   const auto pairCount = count(2);
@@ -98,7 +98,7 @@ compareHands(const Hand& handL, const Hand& handR, bool part2)
   const auto typeR = static_cast<std::size_t>(getType(handR, part2));
   if (typeL == typeR) {
     for (std::size_t i = 0; i < handL.size(); ++i) {
-      auto value = [part2](const Card card) -> std::size_t {
+      auto const value = [part2](const Card card) -> std::size_t {
         if (part2 && card == JackOrJoker) {
           return 0;
         }
@@ -122,7 +122,7 @@ Result
 solve(const Input& input)
 {
   Input rankedHands = input;
-  auto solveInternal = [&rankedHands](const bool part2) {
+  auto const solveInternal = [&rankedHands](const bool part2) {
     std::ranges::sort(rankedHands, [part2](const auto& l, const auto& r) {
       return compareHands(l.hand, r.hand, part2);
     });

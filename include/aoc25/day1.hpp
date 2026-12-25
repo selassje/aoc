@@ -10,7 +10,7 @@ namespace aoc25::day1 {
 enum class Direction : std::uint8_t
 {
   Left = 0,
-  Right = 1
+  Right = 1,
 };
 
 struct Rotation

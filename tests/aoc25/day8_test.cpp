@@ -20,9 +20,11 @@ readInput(std::string_view path)
     std::ranges::replace(*line, ',', ' ');
     const auto rawJunction =
       inputs::parseLine<std::uint64_t, std::uint64_t, std::uint64_t>(*line);
-    const auto junction = Junction{ std::get<0>(rawJunction),
-                                    std::get<1>(rawJunction),
-                                    std::get<2>(rawJunction) };
+    const auto junction = Junction{
+      std::get<0>(rawJunction),
+      std::get<1>(rawJunction),
+      std::get<2>(rawJunction),
+    };
     input.push_back(junction);
   }
   return input;

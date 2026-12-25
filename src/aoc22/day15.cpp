@@ -85,7 +85,7 @@ template<std::int32_t Y, std::int32_t B>
 Result
 solve(const Input& input) // NOLINT
 {
-  const auto beaconCountAtY = [&input]() {
+  const auto beaconCountAtY = [&input] {
     std::set<Point> uniqueBeacons;
     std::unordered_map<std::int32_t, std::size_t> beaconCountAtY_{}; // NOLINT
     for (const auto& [_, beacon] : input) {
@@ -130,7 +130,8 @@ solve(const Input& input)
 }
 
 #ifdef ENABLE_TESTS
+// Example parameters, used only by the tests.
 template Result
-solve<10, 20>(const Input&);
+solve<10, 20>(const Input&); // NOLINT(readability-magic-numbers)
 #endif
 }

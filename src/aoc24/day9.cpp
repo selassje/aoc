@@ -108,7 +108,7 @@ defragment(Input input)
     }
     auto& empty = std::get<Empty>(diskMap.at(nextEmptyIndex));
     auto& file = std::get<File>(diskMap.at(nextFileIndex));
-    const std::size_t size = [&]() {
+    const std::size_t size = [&] {
       if constexpr (moveOnlyWholeFiles) {
         return file.size;
       } else {

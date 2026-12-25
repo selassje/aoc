@@ -22,7 +22,7 @@ enum class Card : std::uint8_t
   Five = 4,
   Four = 3,
   Three = 2,
-  Two = 1
+  Two = 1,
 };
 
 using Hand = std::array<Card, 5>; // NOLINT

@@ -21,10 +21,11 @@ readInput(std::string_view path)
   Input input{};
   inputs::FileReader fileReader{ path };
   while (const auto line = fileReader.readLine()) {
-    auto row = inputs::parseStringDynamic<unsigned char>(*line) |
-               std::ranges::views::transform(
-                 [](const auto c) { return static_cast<std::byte>(c - '0'); }) |
-               std::ranges::to<std::vector>();
+    auto const row = inputs::parseStringDynamic<unsigned char>(*line) |
+                     std::ranges::views::transform([](const auto c) {
+                       return static_cast<std::byte>(c - '0');
+                     }) |
+                     std::ranges::to<std::vector>();
     input.push_back(row);
   }
   return input;

@@ -18,7 +18,7 @@ solveInternal(std::string_view input)
   const std::size_t size = input.size();
   std::array<char, marker_length> lastChars{};
 
-  auto updateLastChars = [&](std::size_t i) {
+  auto const updateLastChars = [&](std::size_t i) {
     const auto start = i - marker_length;
     using DifferenceType = decltype(input)::difference_type;
     std::copy(input.begin() + static_cast<DifferenceType>(start), // NOLINT
@@ -27,7 +27,7 @@ solveInternal(std::string_view input)
               lastChars.begin());
   };
 
-  auto allUnique = [&lastChars]() {
+  auto const allUnique = [&lastChars] {
     const std::unordered_set<char> set{ lastChars.begin(), lastChars.end() };
     return set.size() == lastChars.size();
   };

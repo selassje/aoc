@@ -58,11 +58,12 @@ namespace aoc26::day8 {
 Result
 solve(const Input& input)
 {
-  return { .part1 =
-             passwordAt(input.seed, input.passwordStart, input.passwordLength),
-           .part2 = passwordAt(input.seed,
-                               input.passwordStart + PART2_START_OFFSET,
-                               input.passwordLength) };
+  return {
+    .part1 = passwordAt(input.seed, input.passwordStart, input.passwordLength),
+    .part2 = passwordAt(input.seed,
+                        input.passwordStart + PART2_START_OFFSET,
+                        input.passwordLength),
+  };
 }
 
 }

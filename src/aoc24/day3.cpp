@@ -13,7 +13,7 @@ solve(Input input) noexcept // NOLINT(bugprone-exception-escape)
   const std::string strInput{ input };
   const std::regex regex(R"(mul\((\d+),(\d+)\)|do\(\)|don't\(\))");
   const auto endRegexIt = std::sregex_iterator();
-  auto toNumber = [](const auto& match) {
+  auto const toNumber = [](const auto& match) {
     static constexpr int base = 10;
     return std::strtoull(match.str().c_str(), nullptr, base); // NOLINT()
   };

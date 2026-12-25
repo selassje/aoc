@@ -25,7 +25,7 @@ enum class Rock : std::uint8_t
   ReversedL = 2,
   VerticalLine = 3,
   Square = 4,
-  Count = 5
+  Count = 5,
 };
 
 consteval std::byte
@@ -117,7 +117,7 @@ private:
 
   static constexpr std::array<std::byte, ROW_WIDTH> ROW_MASKS = {
     0b01111000_B, 0b00111100_B, 0b00011110_B, 0b00001111_B,
-    0b00000111_B, 0b00000011_B, 0b00000001_B
+    0b00000111_B, 0b00000011_B, 0b00000001_B,
   };
 
   struct RockInfo
@@ -128,11 +128,13 @@ private:
   };
 
   static constexpr std::array<RockInfo, static_cast<int>(Rock::Count)>
-    ROCK_INFOS = { RockInfo{ 4, 0b0000000000001111, { 1, 1, 1, 1 } },
-                   { 3, 0b0000010011100100, { 2, 3, 2, 0 } },
-                   { 3, 0b0000001000101110, { 1, 1, 3, 0 } },
-                   { 1, 0b1000100010001000, { 4, 0, 0, 0 } },
-                   { 2, 0b0000000011001100, { 2, 2, 0, 0 } } };
+    ROCK_INFOS = {
+      RockInfo{ 4, 0b0000000000001111, { 1, 1, 1, 1 } },
+      { 3, 0b0000010011100100, { 2, 3, 2, 0 } },
+      { 3, 0b0000001000101110, { 1, 1, 3, 0 } },
+      { 1, 0b1000100010001000, { 4, 0, 0, 0 } },
+      { 2, 0b0000000011001100, { 2, 2, 0, 0 } },
+    };
 };
 
 void

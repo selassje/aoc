@@ -32,17 +32,20 @@ getDestinationAndRemainingLength(std::size_t source, const Map& map)
       remainingLength = range.source - source - 1;
     }
   }
-  return { source,
-           remainingLength.value_or(std::numeric_limits<std::size_t>::max()) };
+  return {
+    source,
+    remainingLength.value_or(std::numeric_limits<std::size_t>::max()),
+  };
 };
 }
 Result
 solve(const Input& input)
 {
-  const MapArray maps{ input.seedToSoil,        input.soilToFertilizer,
-                       input.fertilizerToWater, input.waterToLight,
-                       input.lightToTemp,       input.tempToHumidity,
-                       input.humidityToLocation };
+  const MapArray maps{
+    input.seedToSoil,         input.soilToFertilizer, input.fertilizerToWater,
+    input.waterToLight,       input.lightToTemp,      input.tempToHumidity,
+    input.humidityToLocation,
+  };
 
   struct LocationAndNextSeed
   {
@@ -50,7 +53,7 @@ solve(const Input& input)
     std::size_t nextSeed;
   };
 
-  auto getLocationAndNextSeed =
+  auto const getLocationAndNextSeed =
     [&maps](const std::size_t seed) -> LocationAndNextSeed {
     std::size_t minLength = std::numeric_limits<std::size_t>::max();
     std::size_t source = seed;

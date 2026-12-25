@@ -32,22 +32,26 @@ struct Orientation
   std::int64_t yy;
 };
 
-constexpr std::array<Orientation, 8> ORIENTATIONS{ {
-  { .xx = 1, .xy = 0, .yx = 0, .yy = 1 },
-  { .xx = 0, .xy = -1, .yx = 1, .yy = 0 },
-  { .xx = -1, .xy = 0, .yx = 0, .yy = -1 },
-  { .xx = 0, .xy = 1, .yx = -1, .yy = 0 },
-  { .xx = 1, .xy = 0, .yx = 0, .yy = -1 },
-  { .xx = -1, .xy = 0, .yx = 0, .yy = 1 },
-  { .xx = 0, .xy = 1, .yx = 1, .yy = 0 },
-  { .xx = 0, .xy = -1, .yx = -1, .yy = 0 },
-} };
+constexpr std::array<Orientation, 8> ORIENTATIONS{
+  {
+    { .xx = 1, .xy = 0, .yx = 0, .yy = 1 },
+    { .xx = 0, .xy = -1, .yx = 1, .yy = 0 },
+    { .xx = -1, .xy = 0, .yx = 0, .yy = -1 },
+    { .xx = 0, .xy = 1, .yx = -1, .yy = 0 },
+    { .xx = 1, .xy = 0, .yx = 0, .yy = -1 },
+    { .xx = -1, .xy = 0, .yx = 0, .yy = 1 },
+    { .xx = 0, .xy = 1, .yx = 1, .yy = 0 },
+    { .xx = 0, .xy = -1, .yx = -1, .yy = 0 },
+  },
+};
 
 Coordinates
 orient(const Orientation& orientation, Coordinates point)
 {
-  return { .x = (orientation.xx * point.x) + (orientation.xy * point.y),
-           .y = (orientation.yx * point.x) + (orientation.yy * point.y) };
+  return {
+    .x = (orientation.xx * point.x) + (orientation.xy * point.y),
+    .y = (orientation.yx * point.x) + (orientation.yy * point.y),
+  };
 }
 
 Coordinates
@@ -88,8 +92,10 @@ struct Placement
   [[nodiscard]] Coordinates place(Coordinates gridPosition) const
   {
     const auto step = orient(orientation, offset(gridPosition, gridOrigin));
-    return { .x = origin.x + (scale * step.x),
-             .y = origin.y + (scale * step.y) };
+    return {
+      .x = origin.x + (scale * step.x),
+      .y = origin.y + (scale * step.y),
+    };
   }
 };
 
@@ -114,10 +120,12 @@ findPlacement(
     if (placement) {
       throw std::runtime_error("fixed lights allow more than one orientation");
     }
-    placement = Placement{ .orientation = orientation,
-                           .scale = *scale,
-                           .gridOrigin = gridOrigin,
-                           .origin = first.coordinates };
+    placement = Placement{
+      .orientation = orientation,
+      .scale = *scale,
+      .gridOrigin = gridOrigin,
+      .origin = first.coordinates,
+    };
   }
   if (!placement) {
     throw std::runtime_error("no rotation or flip lines up the fixed lights");
@@ -192,8 +200,10 @@ solve(const Input& input)
   for (std::size_t row = 0; row < sideLength; ++row) {
     for (std::size_t column = 0; column < sideLength; ++column) {
       gridPositions.emplace(grid[column, row],
-                            Coordinates{ .x = static_cast<std::int64_t>(column),
-                                         .y = static_cast<std::int64_t>(row) });
+                            Coordinates{
+                              .x = static_cast<std::int64_t>(column),
+                              .y = static_cast<std::int64_t>(row),
+                            });
     }
   }
   const auto placement = findPlacement(gridPositions, input.fixedLights);

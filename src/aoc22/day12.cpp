@@ -176,7 +176,7 @@ solve(const Input& input)
     return neighbours;
   };
 
-  auto getEligibleNeighbours =
+  auto const getEligibleNeighbours =
     [&](const auto& position) -> std::vector<Position> { // NOLINT
     auto filtered =
       getNeighbours(position) |

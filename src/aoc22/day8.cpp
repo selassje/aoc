@@ -19,7 +19,7 @@ solve(const Grid& grid)
     Left,
     Right,
     Up,
-    Down
+    Down,
   };
   using enum Direction;
 
@@ -52,12 +52,12 @@ solve(const Grid& grid)
   std::size_t resultPart2 = 0;
   for (std::size_t h = 1; h < height - 1; ++h) {
     for (std::size_t w = 1; w < width - 1; ++w) {
-      auto scenicScoreAndVisibility =
+      auto const scenicScoreAndVisibility =
         [w, h, &grid, &getSearchPattern](Direction dir) {
           auto hCurr = h;
           auto wCurr = w;
           const auto tree = grid.at(hCurr).at(wCurr);
-          auto searchPattern = getSearchPattern(hCurr, wCurr, dir);
+          auto const searchPattern = getSearchPattern(hCurr, wCurr, dir);
           std::size_t score = 0;
           bool isVisible = true;
           while (searchPattern.endH != hCurr || searchPattern.endW != wCurr) {
@@ -75,10 +75,10 @@ solve(const Grid& grid)
       bool isVisible = false;
       std::size_t score = 1;
       for (std::size_t i = 0; i < 4; ++i) {
-        const auto& [score_, isVisible_] =
+        const auto& [directionScore, directionVisible] =
           scenicScoreAndVisibility(static_cast<Direction>(i));
-        score *= score_;
-        isVisible |= isVisible_;
+        score *= directionScore;
+        isVisible |= directionVisible;
       }
 
       if (isVisible) {

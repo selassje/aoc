@@ -8,8 +8,8 @@ namespace {
 
 class Graph : public BaseGraph
 {
-  using Memo = BaseGraph::Memo;
-  using IndexPair = BaseGraph::IndexPair;
+  using BaseGraph::IndexPair;
+  using BaseGraph::Memo;
   using VertixPair = BaseGraph::VertexPair;
 
 public:
@@ -77,7 +77,7 @@ solve(const Input& input)
     }
   }
 
-  auto verticesContain = [&vertices](const auto& names) {
+  auto const verticesContain = [&vertices](const auto& names) {
     return std::ranges::all_of(
       names, [&vertices](const auto& name) { return vertices.contains(name); });
   };

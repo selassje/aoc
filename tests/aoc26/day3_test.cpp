@@ -77,13 +77,15 @@ TEST_CASE("Aoc26 Day3 Example TwoSquares2", "[AoC26_Day3]")
 
 TEST_CASE("Aoc26 Day3 Example TwoSquares3", "[AoC26_Day3]")
 {
-  const auto input = toInput({ "#...#..",
-                               ".......",
-                               "..#...#",
-                               ".......",
-                               "#...#..",
-                               ".......",
-                               "..#...#" });
+  const auto input = toInput({
+    "#...#..",
+    ".......",
+    "..#...#",
+    ".......",
+    "#...#..",
+    ".......",
+    "..#...#",
+  });
   const auto [part1, _] = aoc26::day3::solve(input);
   REQUIRE(part1 == 2);
 }
@@ -132,52 +134,60 @@ TEST_CASE("Aoc26 Day3 Example Rotated OneSquare3", "[AoC26_Day3]")
 
 TEST_CASE("Aoc26 Day3 Example Rotated OneSquare4", "[AoC26_Day3]")
 {
-  const auto input = toInput({ "....#..",
-                               ".......",
-                               "#......",
-                               ".......",
-                               "......#",
-                               ".......",
-                               "..#...." });
+  const auto input = toInput({
+    "....#..",
+    ".......",
+    "#......",
+    ".......",
+    "......#",
+    ".......",
+    "..#....",
+  });
   const auto [_, part2] = aoc26::day3::solve(input);
   REQUIRE(part2 == 1);
 }
 
 TEST_CASE("Aoc26 Day3 Example Rotated SixSquares1", "[AoC26_Day3]")
 {
-  const auto input = toInput({ "#..#..#",
-                               ".......",
-                               ".......",
-                               "#..#..#",
-                               ".......",
-                               ".......",
-                               "#..#..#" });
+  const auto input = toInput({
+    "#..#..#",
+    ".......",
+    ".......",
+    "#..#..#",
+    ".......",
+    ".......",
+    "#..#..#",
+  });
   const auto [_, part2] = aoc26::day3::solve(input);
   REQUIRE(part2 == 6);
 }
 
 TEST_CASE("Aoc26 Day3 Example Rotated SixSquares2", "[AoC26_Day3]")
 {
-  const auto input = toInput({ "..#....",
-                               "....#..",
-                               ".#....#",
-                               "...#...",
-                               "#....#.",
-                               "..#....",
-                               "....#.." });
+  const auto input = toInput({
+    "..#....",
+    "....#..",
+    ".#....#",
+    "...#...",
+    "#....#.",
+    "..#....",
+    "....#..",
+  });
   const auto [_, part2] = aoc26::day3::solve(input);
   REQUIRE(part2 == 6);
 }
 
 TEST_CASE("Aoc26 Day3 Example Rotated OneNinetySixSquares", "[AoC26_Day3]")
 {
-  const auto input = toInput({ "#######",
-                               "#######",
-                               "#######",
-                               "#######",
-                               "#######",
-                               "#######",
-                               "#######" });
+  const auto input = toInput({
+    "#######",
+    "#######",
+    "#######",
+    "#######",
+    "#######",
+    "#######",
+    "#######",
+  });
   const auto [_, part2] = aoc26::day3::solve(input);
   REQUIRE(part2 == 196);
 }

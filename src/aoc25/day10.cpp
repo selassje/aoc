@@ -5,7 +5,7 @@ import aoc.graph;
 import aoc.matrix;
 import aoc.rational;
 
-using Rational = aoc::rational::Rational;
+using aoc::rational::Rational;
 using Shape = aoc::matrix::Matrix<std::int32_t>;
 using RefMatrix = aoc::matrix::Matrix<Rational>;
 namespace {
@@ -16,13 +16,13 @@ std::uint64_t
 countMinimumPressesForLights(const Machine& machine)
 {
   const std::uint64_t statesCount = 1ULL << machine.lights.size();
-  auto states = [=] {
+  auto const states = [=] {
     return std::views::iota(static_cast<std::uint64_t>(0), statesCount);
   };
 
   aoc::graph::Graph<std::uint64_t, std::uint64_t> graph(states());
   constexpr std::uint64_t startState = 0;
-  const std::uint64_t targetState = [&]() {
+  const std::uint64_t targetState = [&] {
     std::uint64_t state = 0;
     for (std::size_t i = 0; i < machine.lights.size(); ++i) {
       if (machine.lights.at(i) == Light::On) {
@@ -32,13 +32,13 @@ countMinimumPressesForLights(const Machine& machine)
     return state;
   }();
 
-  auto toggleLight = [](std::uint64_t state, std::size_t lightIndex) {
+  auto const toggleLight = [](std::uint64_t state, std::size_t lightIndex) {
     return state ^ (1ULL << lightIndex);
   };
   for (const auto& currentState : states()) {
     for (const auto& wiring : machine.wirings) {
       auto nextState = currentState;
-      for (auto lightIndex : wiring) {
+      for (auto const lightIndex : wiring) {
         nextState =
           toggleLight(nextState, static_cast<std::size_t>(lightIndex));
       }
@@ -161,8 +161,8 @@ getEquationsAndFreeVariables(const RefMatrix& refMatrix)
       }
     }
   }
-  auto containsValue = [](const std::map<std::size_t, std::size_t>& map,
-                          std::size_t value) {
+  auto const containsValue = [](const std::map<std::size_t, std::size_t>& map,
+                                std::size_t value) {
     return std::ranges::any_of(
       map, [&](const auto& pair) { return pair.second == value; });
   };
@@ -243,7 +243,7 @@ countMinimumPressesForJoltages(const Machine& machine)
   for (std::uint64_t freeVarCombination = 0; freeVarCombination < searchRange;
        ++freeVarCombination) {
     std::uint64_t remainder = freeVarCombination;
-    for (auto i : freeVariables) {
+    for (auto const i : freeVariables) {
       variableValues.at(i) =
         static_cast<std::int32_t>(remainder % maxFreeVariableSearchRange);
       remainder /= maxFreeVariableSearchRange;

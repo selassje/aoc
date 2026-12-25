@@ -50,8 +50,10 @@ parseButton(std::string_view token)
     return Divide{ parseNumber(label.substr(1)) };
   }
   if (const auto arrow = label.find("->"); arrow != std::string_view::npos) {
-    return Replace{ parseNumber(label.substr(0, arrow)),
-                    parseNumber(label.substr(arrow + 2)) };
+    return Replace{
+      parseNumber(label.substr(0, arrow)),
+      parseNumber(label.substr(arrow + 2)),
+    };
   }
   return Append{ parseNumber(label) };
 }

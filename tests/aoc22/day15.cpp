@@ -65,15 +65,15 @@ TEST_CASE("Day15 Example", "[Day15]")
   static constexpr std::int32_t row = 10;
   static constexpr std::int32_t limit = 20;
   const auto input = readInput(inputs::day15::EXAMPLE);
-  const auto& [part_1, part_2] = aoc22::day15::solve<row, limit>(input);
-  REQUIRE(part_1 == 26);
-  REQUIRE(part_2 == 56000011);
+  const auto& [part1, part2] = aoc22::day15::solve<row, limit>(input);
+  REQUIRE(part1 == 26);
+  REQUIRE(part2 == 56000011);
 }
 
 TEST_CASE("Day15 Input", "[Day15]")
 {
   const auto input = readInput(inputs::day15::INPUT);
-  const auto& [part_1, part_2] = aoc22::day15::solve(input);
-  REQUIRE(part_1 == 5838453);
-  REQUIRE(part_2 == 12413999391794);
+  const auto& [part1, part2] = aoc22::day15::solve(input);
+  REQUIRE(part1 == 5838453);
+  REQUIRE(part2 == 12413999391794);
 }

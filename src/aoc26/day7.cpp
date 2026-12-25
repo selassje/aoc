@@ -33,8 +33,10 @@ Coordinates
 processInstruction(const At& instruction, const LocationsMap& /*locations*/)
 {
   const auto [location, x, y] = instruction;
-  return { .x = static_cast<std::int64_t>(x),
-           .y = static_cast<std::int64_t>(y) };
+  return {
+    .x = static_cast<std::int64_t>(x),
+    .y = static_cast<std::int64_t>(y),
+  };
 }
 
 Coordinates
@@ -42,8 +44,10 @@ processInstruction(const From& instruction, const LocationsMap& locations)
 {
   const auto [location, origin, x, y] = instruction;
   const auto originCoordinates = locations.at(origin);
-  return { .x = originCoordinates.x + static_cast<std::int64_t>(x),
-           .y = originCoordinates.y + static_cast<std::int64_t>(y) };
+  return {
+    .x = originCoordinates.x + static_cast<std::int64_t>(x),
+    .y = originCoordinates.y + static_cast<std::int64_t>(y),
+  };
 }
 
 Coordinates
@@ -52,8 +56,10 @@ processInstruction(const Between& instruction, const LocationsMap& locations)
   const auto [location, location1, location2] = instruction;
   const auto coordinates1 = locations.at(location1);
   const auto coordinates2 = locations.at(location2);
-  return { .x = (coordinates1.x + coordinates2.x) / 2,
-           .y = (coordinates1.y + coordinates2.y) / 2 };
+  return {
+    .x = (coordinates1.x + coordinates2.x) / 2,
+    .y = (coordinates1.y + coordinates2.y) / 2,
+  };
 }
 
 Coordinates
@@ -185,8 +191,10 @@ locate(const Input& input, const std::string& target)
       std::initializer_list<std::pair<std::size_t, std::int64_t>> terms,
       std::array<std::int64_t, 2> rhs) {
       for (std::size_t axis = 0; axis < equations.size(); ++axis) {
-        Equation equation{ .coefficients = {},
-                           .rhs = Rational{ rhs.at(axis) } };
+        Equation equation{
+          .coefficients = {},
+          .rhs = Rational{ rhs.at(axis) },
+        };
         for (const auto& [column, coefficient] : terms) {
           auto& entry =
             equation.coefficients.try_emplace(column, Rational{}).first->second;
@@ -212,10 +220,13 @@ locate(const Input& input, const std::string& target)
           addEquation({ { location, 1 }, { indexOf(i.origin), -1 } },
                       { i.x, i.y });
         } else {
-          addEquation({ { location, 2 },
-                        { indexOf(i.location1), -1 },
-                        { indexOf(i.location2), -1 } },
-                      { 0, 0 });
+          addEquation(
+            {
+              { location, 2 },
+              { indexOf(i.location1), -1 },
+              { indexOf(i.location2), -1 },
+            },
+            { 0, 0 });
         }
       },
       instruction);

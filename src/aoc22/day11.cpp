@@ -138,8 +138,8 @@ solveInternal(const Input& input)
     return worryLevel;
   };
 
-  auto getNewLevel = [&](const std::uint64_t worryLevel,
-                         const Operation& operation) {
+  auto const getNewLevel = [&](const std::uint64_t worryLevel,
+                               const Operation& operation) {
     const auto operandValue1 = getOperandValue(worryLevel, operation.op1);
     const auto operandValue2 = getOperandValue(worryLevel, operation.op2);
 

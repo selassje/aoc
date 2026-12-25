@@ -60,15 +60,15 @@ buildCircuits(const Pairs& pairs, std::size_t totalJunctionsOrSteps)
   std::size_t step = 0;
   std::size_t part2 = 0;
 
-  auto testCondition = [&]() {
+  auto const testCondition = [&] {
     if constexpr (!PART_1) {
-      return [&]() {
+      return [&] {
         const auto size = circuits.size();
         return size != 1 ||
                std::begin(circuits)->size() != totalJunctionsOrSteps;
       };
     } else {
-      return [&]() { return step < totalJunctionsOrSteps; };
+      return [&] { return step < totalJunctionsOrSteps; };
     }
   }();
 

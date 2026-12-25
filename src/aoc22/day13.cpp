@@ -134,7 +134,7 @@ solve(const Input& input)
     return compare(left, right) == Lesser;
   });
 
-  auto findIndex = [&packets](const auto& packet) {
+  auto const findIndex = [&packets](const auto& packet) {
     const auto index =
       std::ranges::find_if(packets, [&packet](const auto& packet_) {
         return compare(parse(packet), packet_) == Equal;

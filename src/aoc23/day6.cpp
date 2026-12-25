@@ -33,12 +33,14 @@ solve(const Input& input)
     singleRaceRecordDistanceStr += std::to_string(race.recordDistance);
   }
 
-  auto toInt = [](const std::string& string) {
+  auto const toInt = [](const std::string& string) {
     return std::strtoull(string.c_str(), nullptr, 10); // NOLINT
   };
 
-  const Race singleRace{ toInt(singleRaceRecordDistanceStr),
-                         toInt(singleRaceTimeStr) };
+  const Race singleRace{
+    toInt(singleRaceRecordDistanceStr),
+    toInt(singleRaceTimeStr),
+  };
   const std::size_t part2 = recordBeatingCount(singleRace);
 
   return { part1, part2 };

@@ -5,8 +5,8 @@ import aoc.matrix;
 
 using ShapeGrid = aoc::matrix::Matrix<aoc25::day12::Tile>;
 using ShapeGrids = std::vector<ShapeGrid>;
-using Region = aoc25::day12::Region;
-using Tile = aoc25::day12::Tile;
+using aoc25::day12::Region;
+using aoc25::day12::Tile;
 
 namespace {
 

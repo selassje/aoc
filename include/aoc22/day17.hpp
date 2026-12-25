@@ -11,7 +11,7 @@ namespace aoc22::day17 {
 enum class JetDir : std::uint8_t
 {
   Left,
-  Right
+  Right,
 };
 
 using Input = std::vector<JetDir>;

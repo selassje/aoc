@@ -35,15 +35,15 @@ readInput(const std::string_view path)
 TEST_CASE("Day8 Example", "[Day8]")
 {
   const auto input = readInput(inputs::day8::EXAMPLE);
-  const auto& [part_1, part_2] = aoc22::day8::solve(input);
-  REQUIRE(part_1 == 21);
-  REQUIRE(part_2 == 8);
+  const auto& [part1, part2] = aoc22::day8::solve(input);
+  REQUIRE(part1 == 21);
+  REQUIRE(part2 == 8);
 }
 
 TEST_CASE("Day8 Input", "[Day8]")
 {
   const auto input = readInput(inputs::day8::INPUT);
-  const auto& [part_1, part_2] = aoc22::day8::solve(input);
-  REQUIRE(part_1 == 1533);
-  REQUIRE(part_2 == 345744);
+  const auto& [part1, part2] = aoc22::day8::solve(input);
+  REQUIRE(part1 == 1533);
+  REQUIRE(part2 == 345744);
 }

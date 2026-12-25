@@ -13,7 +13,7 @@ enum class Letter : std::uint8_t
   X = 0,
   M = 1,
   A = 2,
-  S = 3
+  S = 3,
 };
 
 using Input = std::vector<std::vector<Letter>>;

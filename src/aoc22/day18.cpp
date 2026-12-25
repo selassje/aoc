@@ -68,7 +68,7 @@ struct Boundaries
 
   [[nodiscard]] bool contains(const CubeEx& cube) const
   {
-    auto inRange = [](const auto& min, const auto& val, const auto& max) {
+    auto const inRange = [](const auto& min, const auto& val, const auto& max) {
       return min <= val && val <= max;
     };
     return inRange(cornerMin.x, cube.x, cornerMax.x) &&
@@ -77,9 +77,10 @@ struct Boundaries
   }
 };
 
-constexpr std::array<CubeEx, 6> SHIFTS = { CubeEx{ 1, 0, 0 }, { -1, 0, 0 },
-                                           { 0, 1, 0 },       { 0, -1, 0 },
-                                           { 0, 0, 1 },       { 0, 0, -1 } };
+constexpr std::array<CubeEx, 6> SHIFTS = {
+  CubeEx{ 1, 0, 0 }, { -1, 0, 0 }, { 0, 1, 0 },
+  { 0, -1, 0 },      { 0, 0, 1 },  { 0, 0, -1 },
+};
 
 Cubes
 getNeighbouringAirCubes(const CubeEx& cube, const Cubes& dropletCubes)
@@ -106,7 +107,7 @@ scanForAirCubes(const CubeEx& cube,
                 const Cubes& dropletCubes,
                 const Boundaries& boundaries)
 {
-  auto getAirCubes = [&dropletCubes](const auto& cubeLambda) {
+  auto const getAirCubes = [&dropletCubes](const auto& cubeLambda) {
     return getNeighbouringAirCubes(cubeLambda, dropletCubes);
   };
   bool isInternal = true;
@@ -133,19 +134,19 @@ solve(const Input& input)
 {
   Cubes cubes(input.begin(), input.end());
 
-  auto max = [&cubes](const auto& proj) {
+  auto const max = [&cubes](const auto& proj) {
     return std::ranges::max(cubes, {}, proj).*proj;
   };
-  auto min = [&cubes](const auto& proj) {
+  auto const min = [&cubes](const auto& proj) {
     return std::ranges::min(cubes, {}, proj).*proj;
   };
 
   const Boundaries boundaries = {
     { min(&CubeEx::x), min(&CubeEx::y), min(&CubeEx::z) },
-    { max(&CubeEx::x), max(&CubeEx::y), max(&CubeEx::z) }
+    { max(&CubeEx::x), max(&CubeEx::y), max(&CubeEx::z) },
   };
 
-  auto getAirCubes = [&cubes](const auto& cube) {
+  auto const getAirCubes = [&cubes](const auto& cube) {
     return getNeighbouringAirCubes(cube, cubes);
   };
 
@@ -160,7 +161,7 @@ solve(const Input& input)
   Cubes internalAirCubes{};
   Cubes externalAirCubes{};
 
-  auto scan = [&](const auto& cube) {
+  auto const scan = [&](const auto& cube) {
     return scanForAirCubes(cube, cubes, boundaries);
   };
 

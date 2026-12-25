@@ -30,7 +30,7 @@ readInput(const std::string_view path)
     std::istringstream iss{ line };
     iss >> oponent >> you;
 
-    auto converToMove = [](unsigned char move) {
+    auto const converToMove = [](unsigned char move) {
       switch (move) {
         case 'A':
         case 'X':
@@ -55,17 +55,17 @@ TEST_CASE("Day2 Example", "[Day2]")
 {
   const auto input =
     Guide{ { Rock, Paper }, { Paper, Rock }, { Sciscors, Sciscors } };
-  const auto& [part_1, part_2] = aoc22::day2::solve(input);
-  REQUIRE(part_1 == 15);
-  REQUIRE(part_2 == 12);
+  const auto& [part1, part2] = aoc22::day2::solve(input);
+  REQUIRE(part1 == 15);
+  REQUIRE(part2 == 12);
 }
 
 TEST_CASE("Day2 Input", "[Day2]")
 {
   const auto input = readInput(inputs::day2::INPUT);
-  const auto& [part_1, part_2] = aoc22::day2::solve(input);
-  REQUIRE(part_1 == 11767);
-  REQUIRE(part_2 == 13886);
+  const auto& [part1, part2] = aoc22::day2::solve(input);
+  REQUIRE(part1 == 11767);
+  REQUIRE(part2 == 13886);
 }
 
 #ifdef ENABLE_FUZZ_TESTS

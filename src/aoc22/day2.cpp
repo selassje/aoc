@@ -58,9 +58,12 @@ evaluateMove(Move m)
   return std::to_underlying(m);
 }
 
-const std::unordered_map<Move, Move> beats{ { Rock, Sciscors }, // NOLINT
-                                            { Sciscors, Paper },
-                                            { Paper, Rock } };
+// NOLINTNEXTLINE
+const std::unordered_map<Move, Move> beats{
+  { Rock, Sciscors },
+  { Sciscors, Paper },
+  { Paper, Rock },
+};
 
 constexpr unsigned int
 evaluateOutcome(Move oponent, Move you)
@@ -85,7 +88,7 @@ nextMove(Move oponent, Outcome desiredOutcome)
     case Loss:
       return loosingMove;
     case Win:
-      for (auto m : { Rock, Paper, Sciscors }) {
+      for (auto const m : { Rock, Paper, Sciscors }) {
         if (m != oponent && m != loosingMove) {
           return m;
         }
@@ -117,7 +120,7 @@ solve(const Guide& guide)
 {
   for (std::size_t i = 0; i < std::size(guide); ++i) {
     auto const& [first, second] = guide.at(i);
-    auto checkMove = [](const Move& m) {
+    auto const checkMove = [](const Move& m) {
       const auto c = std::to_underlying(m);
       static constexpr auto rock = std::to_underlying(Rock);
       static constexpr auto scissors = std::to_underlying(Sciscors);
@@ -131,7 +134,7 @@ solve(const Guide& guide)
     }
   }
 
-  auto evaluateRound = [](Move oponent, Move you) {
+  auto const evaluateRound = [](Move oponent, Move you) {
     return evaluateMove(you) + evaluateOutcome(oponent, you);
   };
 

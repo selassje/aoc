@@ -16,7 +16,7 @@ stepsTo(const Node& startNode, const Input& input, F cond)
   std::size_t result = 0;
   std::size_t directionsIndex = 0;
 
-  auto findNode = [&input](const std::string_view id) {
+  auto const findNode = [&input](const std::string_view id) {
     return *std::ranges::find(input.nodes, id, &Node::id);
   };
 

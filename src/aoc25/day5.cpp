@@ -33,8 +33,10 @@ mergeRanges(const Range& first, const Range& second)
   if (first.to + 1 < second.from || second.to + 1 < first.from) {
     return std::nullopt;
   }
-  return Range{ std::min(first.from, second.from),
-                std::max(first.to, second.to) };
+  return Range{
+    std::min(first.from, second.from),
+    std::max(first.to, second.to),
+  };
 }
 
 Ranges

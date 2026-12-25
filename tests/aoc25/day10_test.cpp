@@ -49,9 +49,9 @@ readInput(std::string_view path)
     ButtonWirings wirings{};
 
     const std::regex buttonsRe(R"(\(([^)]*)\))");
-    auto begin =
+    auto const begin =
       std::sregex_iterator(buttonsStr.begin(), buttonsStr.end(), buttonsRe);
-    auto end = std::sregex_iterator();
+    auto const end = std::sregex_iterator();
 
     for (auto it = begin; it != end; ++it) {
       // NOLINTNEXTLINE(cppcoreguidelines-pro-bounds-avoid-unchecked-container-access)

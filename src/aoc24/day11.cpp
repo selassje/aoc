@@ -51,7 +51,7 @@ getCount(std::size_t number, std::size_t blinks)
 
   std::size_t& count = cache[key];
 
-  auto getCountNext = [&blinks](const std::size_t n) {
+  auto const getCountNext = [&blinks](const std::size_t n) {
     return getCount(n, blinks - 1);
   };
 

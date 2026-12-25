@@ -13,7 +13,7 @@ enum class Direction : std::uint8_t
   Left,
   Right,
   Up,
-  Down
+  Down,
 };
 
 struct alignas(16) Move

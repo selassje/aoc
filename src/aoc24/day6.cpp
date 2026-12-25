@@ -23,7 +23,7 @@ enum class Direction : std::uint8_t
   N,
   E,
   S,
-  W
+  W,
 };
 
 struct GuardState
@@ -40,7 +40,7 @@ moveGuard(const GuardState& guard, const Input& input)
   const auto width = input.at(0).size();
   const auto [x, y] = guard.position;
 
-  auto nextPosition = [&]() -> std::optional<Position> {
+  auto nextPosition = [&] -> std::optional<Position> {
     switch (guard.direction) {
       case Direction::N:
         if (y > 0) {
@@ -125,7 +125,7 @@ solve(const Input& input)
   const auto height = input.size();
   const auto width = input.at(0).size();
 
-  const auto startPosition = [&]() {
+  const auto startPosition = [&] {
     for (std::size_t y = 0; y < height; ++y) {
       for (std::size_t x = 0; x < width; ++x) {
         if (input.at(y).at(x) == Tile::Guard) {

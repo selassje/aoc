@@ -11,7 +11,7 @@ namespace {
 enum class Tile : std::uint8_t
 {
   Empty = 0,
-  Wall = 1
+  Wall = 1,
 };
 
 using Points = std::vector<Point>;
@@ -192,7 +192,7 @@ solve(const Input& input)
 
   Grid grid({ nX, nY }, false);
 
-  for (auto& wall : walls) {
+  for (auto const& wall : walls) {
     for (auto x = compressedX.at(wall.start.x); x <= compressedX.at(wall.end.x);
          ++x) {
       for (auto y = compressedY.at(wall.start.y);
@@ -205,7 +205,7 @@ solve(const Input& input)
 
   const auto exteriorPoints = floodFindExteriorPoints(grid);
   const auto prefixSumGrid = calculatePrefixSumGrid(exteriorPoints);
-  auto compress = [&](const Point& p) {
+  auto const compress = [&](const Point& p) {
     return Point{ compressedX.at(p.x), compressedY.at(p.y) };
   };
 
@@ -215,10 +215,14 @@ solve(const Input& input)
     for (std::size_t j = i + 1; j < input.size(); ++j) {
       const auto compressedI = compress(input.at(i));
       const auto compressedJ = compress(input.at(j));
-      const auto topLeft = Point{ std::min(compressedI.x, compressedJ.x),
-                                  std::min(compressedI.y, compressedJ.y) };
-      const auto bottomRight = Point{ std::max(compressedI.x, compressedJ.x),
-                                      std::max(compressedI.y, compressedJ.y) };
+      const auto topLeft = Point{
+        std::min(compressedI.x, compressedJ.x),
+        std::min(compressedI.y, compressedJ.y),
+      };
+      const auto bottomRight = Point{
+        std::max(compressedI.x, compressedJ.x),
+        std::max(compressedI.y, compressedJ.y),
+      };
 
       const auto rectangleSum =
         getRectangleSum(Rectangle{ topLeft, bottomRight }, prefixSumGrid);

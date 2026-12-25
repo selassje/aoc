@@ -16,7 +16,7 @@ getCommonTypes(const std::string& items_1, const std::string& items_2)
 {
   std::string commonTypes{};
   auto nextCommonType = items_1.begin();
-  auto findNextCommonType = [&]() {
+  auto const findNextCommonType = [&] {
     return std::find_first_of(
       nextCommonType, items_1.end(), items_2.begin(), items_2.end());
   };
@@ -43,7 +43,7 @@ solve(const std::vector<std::string>& input)
   unsigned int resultPart1 = 0;
   unsigned int resultPart2 = 0;
 
-  auto getPriority = [](char c) {
+  auto const getPriority = [](char c) {
     const char base = static_cast<bool>(std::islower(c)) ? 'a' : 'A' - 26;
     return static_cast<unsigned int>(1 + c - base);
   };
@@ -52,7 +52,7 @@ solve(const std::vector<std::string>& input)
     const auto& rucksack = input.at(i);
     assert(rucksack.size() % 2 == 0 && rucksack.size() >= 2);
 
-    const auto getMiddle = [&rucksack]() {
+    const auto getMiddle = [&rucksack] {
       auto middle = rucksack.begin();
       std::advance(middle, rucksack.size() / static_cast<std::size_t>(2));
       return middle;

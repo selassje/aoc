@@ -13,7 +13,7 @@ namespace aoc22::day11 {
 enum class OperationType : std::uint8_t
 {
   Add,
-  Multiply
+  Multiply,
 };
 
 struct Literal

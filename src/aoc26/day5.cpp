@@ -38,8 +38,8 @@ std::uint64_t
 pressButton(std::uint64_t value, const Replace& button)
 {
   auto valueStr = std::to_string(value);
-  auto oldValueStr = std::to_string(button.oldValue);
-  auto newValueStr = std::to_string(button.newValue);
+  auto const oldValueStr = std::to_string(button.oldValue);
+  auto const newValueStr = std::to_string(button.newValue);
 
   std::size_t pos = 0;
   while ((pos = valueStr.find(oldValueStr, pos)) != std::string::npos) {
@@ -121,8 +121,10 @@ namespace aoc26::day5 {
 Result
 solve(const Input& input)
 {
-  return { sumReachableInThreePresses(input),
-           sumReachableOnFourDigitScreen(input) };
+  return {
+    sumReachableInThreePresses(input),
+    sumReachableOnFourDigitScreen(input),
+  };
 }
 
 }

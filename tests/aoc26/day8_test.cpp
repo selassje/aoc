@@ -44,9 +44,11 @@ readInput(std::string_view path)
   auto seed = readField(fileReader, "Seed");
   const auto start = parseNumber(readField(fileReader, "Password start"));
   const auto length = parseNumber(readField(fileReader, "Password length"));
-  return Input{ .seed = std::move(seed),
-                .passwordStart = start,
-                .passwordLength = length };
+  return Input{
+    .seed = std::move(seed),
+    .passwordStart = start,
+    .passwordLength = length,
+  };
 }
 
 }

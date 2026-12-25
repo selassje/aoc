@@ -11,7 +11,7 @@ enum class Move : unsigned char
 {
   Rock = 1,
   Paper,
-  Sciscors
+  Sciscors,
 };
 
 using Guide = std::vector<std::pair<Move, Move>>;

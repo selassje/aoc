@@ -41,7 +41,7 @@ readInput(std::string_view path)
         }
       }
       if (readingShape) {
-        auto tiles =
+        auto const tiles =
           std::views::transform(*line,
                                 [](char c) {
                                   return c == '#' ? aoc25::day12::Tile::Full

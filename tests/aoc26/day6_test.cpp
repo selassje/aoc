@@ -60,22 +60,28 @@ readInput(std::string_view path,
           const std::array<FixedLight, 3>& fixedLights,
           std::uint64_t queriedId)
 {
-  return { .lights = readLights(path),
-           .fixedLights = fixedLights,
-           .queriedId = queriedId };
+  return {
+    .lights = readLights(path),
+    .fixedLights = fixedLights,
+    .queriedId = queriedId,
+  };
 }
 
-constexpr std::array<FixedLight, 3> EXAMPLE_FIXED_LIGHTS{ {
-  { .id = 1, .coordinates = { .x = 11, .y = 20 } },
-  { .id = 2, .coordinates = { .x = 10, .y = 22 } },
-  { .id = 3, .coordinates = { .x = 12, .y = 20 } },
-} };
+constexpr std::array<FixedLight, 3> EXAMPLE_FIXED_LIGHTS{
+  {
+    { .id = 1, .coordinates = { .x = 11, .y = 20 } },
+    { .id = 2, .coordinates = { .x = 10, .y = 22 } },
+    { .id = 3, .coordinates = { .x = 12, .y = 20 } },
+  },
+};
 
-constexpr std::array<FixedLight, 3> INPUT_FIXED_LIGHTS{ {
-  { .id = 1, .coordinates = { .x = 47, .y = 30 } },
-  { .id = 2, .coordinates = { .x = 29, .y = 59 } },
-  { .id = 3, .coordinates = { .x = 56, .y = 35 } },
-} };
+constexpr std::array<FixedLight, 3> INPUT_FIXED_LIGHTS{
+  {
+    { .id = 1, .coordinates = { .x = 47, .y = 30 } },
+    { .id = 2, .coordinates = { .x = 29, .y = 59 } },
+    { .id = 3, .coordinates = { .x = 56, .y = 35 } },
+  },
+};
 
 }
 

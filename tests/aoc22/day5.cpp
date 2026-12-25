@@ -41,8 +41,8 @@ readInput(const std::string_view path)
   ifs.clear();
   ifs.seekg(0);
 
-  auto eraseSubstring = [&line](std::string_view substring) {
-    auto ind = line.find(substring);
+  auto const eraseSubstring = [&line](std::string_view substring) {
+    auto const ind = line.find(substring);
     line.erase(ind, substring.length());
   };
 
@@ -59,7 +59,7 @@ readInput(const std::string_view path)
         moves.push_back(m);
       } else if (line.contains('[')) {
         for (std::size_t i = 0; i < stacksNum; ++i) {
-          auto crate = line.at((4 * i) + 1);
+          auto const crate = line.at((4 * i) + 1);
           if (crate != ' ') {
             deques.at(i).push_front(crate);
           }
@@ -78,17 +78,17 @@ readInput(const std::string_view path)
 TEST_CASE("Day5 Example", "[Day5]")
 {
   const auto input = readInput(inputs::day5::EXAMPLE);
-  const auto& [part_1, part_2] = aoc22::day5::solve(input);
-  REQUIRE(part_1 == "CMZ");
-  REQUIRE(part_2 == "MCD");
+  const auto& [part1, part2] = aoc22::day5::solve(input);
+  REQUIRE(part1 == "CMZ");
+  REQUIRE(part2 == "MCD");
 }
 
 TEST_CASE("Day5 Input", "[Day5]")
 {
   const auto input = readInput(inputs::day5::INPUT);
-  const auto& [part_1, part_2] = aoc22::day5::solve(input);
-  REQUIRE(part_1 == "TWSGQHNHL");
-  REQUIRE(part_2 == "JNRSCDWPP");
+  const auto& [part1, part2] = aoc22::day5::solve(input);
+  REQUIRE(part1 == "TWSGQHNHL");
+  REQUIRE(part2 == "JNRSCDWPP");
 }
 
 }

@@ -95,7 +95,7 @@ FileTree::changeDirectory(std::string_view dir_name)
     m_cwd = m_root;
   } else if (dir_name == UP_DIR) {
     if (auto parent = m_cwd->parentDir.lock()) {
-      m_cwd = parent;
+      m_cwd = std::move(parent);
     }
   } else {
     const auto& dir = m_cwd->getDir();
@@ -152,7 +152,7 @@ solve(const Input& input)
     Overload{ [&ft](const ChangeDirectory &cd) { ft.changeDirectory(cd.directory); },
               [&ft](const Directory &dir ) { ft.addItem(dir); },
               [&ft](const File &file ) { ft.addItem(file); }, 
-              [](const List& ) { /*NOACTION*/ }
+              [](const List& ) { /*NOACTION*/ },
     };
   // clang-format on
   for (const auto& record : input) {
@@ -168,8 +168,8 @@ solve(const Input& input)
   auto dirSizesBelowMaxSize =
     dirSizes | std::ranges::views::filter(
                  [](const auto& size) { return size <= maxDirSize; });
-  const std::size_t resultPart1 = std::accumulate(
-    dirSizesBelowMaxSize.begin(), dirSizesBelowMaxSize.end(), std::size_t{ 0 });
+  const std::size_t resultPart1 =
+    std::ranges::fold_left(dirSizesBelowMaxSize, std::size_t{ 0 }, std::plus{});
 
   static constexpr std::size_t totalFilesystemSize = 70000000;
   static constexpr std::size_t neededSize = 30000000;

@@ -25,7 +25,10 @@ readInput(const std::string_view path)
   std::string line{};
 
   static const std::unordered_map<char, Direction> charToDirection{
-    { 'R', Right }, { 'U', Up }, { 'L', Left }, { 'D', Down }
+    { 'R', Right },
+    { 'U', Up },
+    { 'L', Left },
+    { 'D', Down },
   };
 
   while (std::getline(ifs, line)) {
@@ -41,22 +44,22 @@ readInput(const std::string_view path)
 TEST_CASE("Day9 Example", "[Day9]")
 {
   const auto input = readInput(inputs::day9::EXAMPLE);
-  const auto& [part_1, part_2] = aoc22::day9::solve(input);
-  REQUIRE(part_1 == 13);
-  REQUIRE(part_2 == 1);
+  const auto& [part1, part2] = aoc22::day9::solve(input);
+  REQUIRE(part1 == 13);
+  REQUIRE(part2 == 1);
 }
 
 TEST_CASE("Day9 Example2", "[Day9]")
 {
   const auto input = readInput(inputs::day9::EXAMPLE2);
-  const auto& [_, part_2] = aoc22::day9::solve(input);
-  REQUIRE(part_2 == 36);
+  const auto& [_, part2] = aoc22::day9::solve(input);
+  REQUIRE(part2 == 36);
 }
 
 TEST_CASE("Day9 Input", "[Day9]")
 {
   const auto input = readInput(inputs::day9::INPUT);
-  const auto& [part_1, part_2] = aoc22::day9::solve(input);
-  REQUIRE(part_1 == 6011);
-  REQUIRE(part_2 == 2419);
+  const auto& [part1, part2] = aoc22::day9::solve(input);
+  REQUIRE(part1 == 6011);
+  REQUIRE(part2 == 2419);
 }

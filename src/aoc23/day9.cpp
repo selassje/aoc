@@ -14,7 +14,7 @@ extrapolate(const Values& originalValues)
 {
   using Sequences = Input;
   Sequences sequences{ originalValues };
-  auto isNonZero = [](const Values& values) {
+  auto const isNonZero = [](const Values& values) {
     return std::ranges::find_if_not(
              values, [](const auto& v) { return v == 0; }) == values.end();
   };

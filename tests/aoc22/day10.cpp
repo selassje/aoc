@@ -25,7 +25,7 @@ readInput(const std::string_view path)
   Input input{};
 
   std::vector<std::string> words{};
-  auto split = [&words](auto& iss) {
+  auto const split = [&words](auto& iss) {
     words.clear();
     std::copy(std::istream_iterator<std::string>(iss),
               std::istream_iterator<std::string>(),
@@ -73,7 +73,7 @@ TEST_CASE("Day10 Example", "[Day10]")
     "####....####....####....####....####....",
     "#####.....#####.....#####.....#####.....",
     "######......######......######......####",
-    "#######.......#######.......#######....."
+    "#######.......#######.......#######.....",
   };
   compareRenders(expectedPart2, part2);
 }
@@ -90,7 +90,7 @@ TEST_CASE("Day10 Input", "[Day10]")
     "###..##...#..#.####.###..#..#.#..#...#..",
     "#....#.#..###..#..#.#....###..#..#..#...",
     "#....#.#..#.#..#..#.#....#....#..#.#....",
-    "####.#..#.#..#.#..#.####.#.....##..####."
+    "####.#..#.#..#.#..#.####.#.....##..####.",
   };
   compareRenders(expectedPart2, part2);
 }

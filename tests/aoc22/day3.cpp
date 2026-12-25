@@ -35,19 +35,19 @@ TEST_CASE("Day3 Example", "[Day3]")
   const vector<string> input = {
     "vJrwpWtwJgWrhcsFMMfFFhFp", "jqHRNqRjqzjGDLGLrsFMfFZSrLrFZsSL",
     "PmmdzqPrVvPwwTWBwg",       "wMqvLMZHhHMvwLHjbvcjnnSBnvTQFn",
-    "ttgJtRGJQctTZtZT",         "CrZsJsPPZsGzwwsLwLmpwMDw"
+    "ttgJtRGJQctTZtZT",         "CrZsJsPPZsGzwwsLwLmpwMDw",
   };
 
-  const auto& [part_1, part_2] = aoc22::day3::solve(input);
-  REQUIRE(157 == part_1);
-  REQUIRE(70 == part_2);
+  const auto& [part1, part2] = aoc22::day3::solve(input);
+  REQUIRE(157 == part1);
+  REQUIRE(70 == part2);
 }
 
 TEST_CASE("Day3 Input", "[Day3]")
 {
   const auto input = readInput(inputs::day3::INPUT);
-  const auto& [part_1, part_2] = aoc22::day3::solve(input);
+  const auto& [part1, part2] = aoc22::day3::solve(input);
 
-  REQUIRE(part_1 == 8243);
-  REQUIRE(part_2 == 2631);
+  REQUIRE(part1 == 8243);
+  REQUIRE(part2 == 2631);
 }

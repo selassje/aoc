@@ -20,7 +20,7 @@ namespace aoc23::day9 {
 enum class Direction : std::uint8_t
 {
   Left,
-  Right
+  Right,
 };
 
 using Values = std::vector<std::int64_t>;

@@ -22,7 +22,7 @@ struct ValveEx : Valve
   [[nodiscard]] std::size_t index() const
   {
     static constexpr std::size_t divider = 'Z' - 'A' + 1;
-    auto toIndex = [](const char c) {
+    auto const toIndex = [](const char c) {
       return static_cast<std::size_t>(c - 'A');
     };
     return (toIndex(name.at(0)) * divider) + toIndex(name.at(1));
@@ -158,10 +158,10 @@ maxPressureReleasePart2(std::size_t valve1,
         const auto minutesSpent1 = d1 + 1;
         const auto minutesSpent2 = d2 + 1;
 
-        auto releasedPressure = [&openedValves_](auto valve,
-                                                 auto minutes,
-                                                 auto minutesSpent,
-                                                 auto flowRate) {
+        auto const releasedPressure = [&openedValves_](auto valve,
+                                                       auto minutes,
+                                                       auto minutesSpent,
+                                                       auto flowRate) {
           return !openedValves_.contains(valve) && minutes > minutesSpent
                    ? flowRate * (minutes - minutesSpent)
                    : 0;

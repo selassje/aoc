@@ -66,18 +66,18 @@ solve(const Input& input)
   const std::size_t floorLevel = maxY + 2;
   static constexpr Point startPoint = { 500, 0 };
 
-  auto isAbyssAhead = [&lines](const Point& point) {
+  auto const isAbyssAhead = [&lines](const Point& point) {
     return std::ranges::find_if(lines, [&point](const Line& line) {
              return isPointAboveLine(point, line);
            }) == lines.end();
   };
-  auto isPointBlocked = [&lines](const Point& point) {
+  auto const isPointBlocked = [&lines](const Point& point) {
     const auto it = std::ranges::find_if(
       lines, [&point](const Line& line) { return isPointOnLine(point, line); });
     return it != lines.end() ? std::to_address(it) : nullptr;
   };
 
-  auto addBlockedPoint = [&lines](Line& line, const Point& point) {
+  auto const addBlockedPoint = [&lines](Line& line, const Point& point) {
     if (line.isVertical()) {
       assert(line.start.x == point.x);
       if (point.y + 1 == line.start.y) {

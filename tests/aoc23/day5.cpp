@@ -56,7 +56,7 @@ readInput(const std::string_view path)
   std::ifstream ifs{ path.data() };
   Input input{};
 
-  auto getMap = [&input](const std::string& mapHeader) -> Map& {
+  auto const getMap = [&input](const std::string& mapHeader) -> Map& {
     if (mapHeader == "seed-to-soil map:") {
       return input.seedToSoil;
     }

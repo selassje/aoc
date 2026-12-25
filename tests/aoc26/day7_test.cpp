@@ -39,8 +39,10 @@ parsePair(std::string_view text)
   if (comma == std::string_view::npos) {
     throw std::runtime_error("Expected 'x,y': " + std::string(text));
   }
-  return { parseNumber<T>(text.substr(0, comma)),
-           parseNumber<T>(text.substr(comma + 1)) };
+  return {
+    parseNumber<T>(text.substr(0, comma)),
+    parseNumber<T>(text.substr(comma + 1)),
+  };
 }
 
 // True if words has pattern's length and equal words wherever pattern isn't
@@ -60,8 +62,9 @@ matches(const std::vector<std::string_view>& words,
 // Word patterns for the three instruction kinds; "" matches any word.
 constexpr std::array<std::string_view, 4> AT{ "", "is", "at", "" };
 constexpr std::array<std::string_view, 5> FROM{ "", "is", "", "from", "" };
-constexpr std::array<std::string_view, 6> BETWEEN{ "", "is",  "between",
-                                                   "", "and", "" };
+constexpr std::array<std::string_view, 6> BETWEEN{
+  "", "is", "between", "", "and", "",
+};
 
 Instruction
 parseInstruction(std::string_view line)
@@ -79,13 +82,18 @@ parseInstruction(std::string_view line)
   if (matches(words, FROM)) { // Y is -2,+8 from X
     const auto [x, y] = parsePair<std::int32_t>(words.at(2));
     return From{
-      .location = location, .origin = std::string(words.back()), .x = x, .y = y
+      .location = location,
+      .origin = std::string(words.back()),
+      .x = x,
+      .y = y,
     };
   }
   if (matches(words, BETWEEN)) { // Z is between X and Y
-    return Between{ .location = location,
-                    .location1 = std::string(words.at(3)),
-                    .location2 = std::string(words.back()) };
+    return Between{
+      .location = location,
+      .location1 = std::string(words.at(3)),
+      .location2 = std::string(words.back()),
+    };
   }
   throw std::runtime_error("Unexpected instruction: " + std::string(line));
 }

@@ -29,9 +29,11 @@ isEquationPossible(const Record& record)
                                         << operatorsCount * (N / 2);
 
   using Operation = std::function<std::size_t(std::size_t, std::size_t)>;
-  static std::array<Operation, 3> operations = { std::plus<std::size_t>{},
-                                                 std::multiplies<std::size_t>{},
-                                                 concatenate };
+  static std::array<Operation, 3> operations = {
+    std::plus<std::size_t>{},
+    std::multiplies<std::size_t>{},
+    concatenate,
+  };
 
   for (std::size_t combination = 0; combination < combinationsCount;
        ++combination) {
@@ -47,8 +49,9 @@ isEquationPossible(const Record& record)
     if (result == record.testValue) {
       return true;
     }
-  endComb: {
-  }
+  endComb:
+    {
+    }
   }
   return false;
 }

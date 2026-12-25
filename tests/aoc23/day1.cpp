@@ -28,21 +28,21 @@ readInput(const std::string_view path)
 TEST_CASE("Aoc23 Day1 Example", "[AoC23_Day1]")
 {
   const auto input = readInput(inputs::day1::EXAMPLE);
-  const auto& [part_1, _] = aoc23::day1::solve(input);
-  REQUIRE(part_1 == 142);
+  const auto& [part1, _] = aoc23::day1::solve(input);
+  REQUIRE(part1 == 142);
 }
 
 TEST_CASE("Aoc23 Day1 Example2", "[AoC23_Day1]")
 {
   const auto input = readInput(inputs::day1::EXAMPLE2);
-  const auto& [_, part_2] = aoc23::day1::solve(input);
-  REQUIRE(part_2 == 281);
+  const auto& [_, part2] = aoc23::day1::solve(input);
+  REQUIRE(part2 == 281);
 }
 
 TEST_CASE("Aoc23 Day1 Input", "[AoC23_Day1]")
 {
   const auto input = readInput(inputs::day1::INPUT);
-  const auto& [part_1, part_2] = aoc23::day1::solve(input);
-  REQUIRE(part_1 == 55621);
-  REQUIRE(part_2 == 53592);
+  const auto& [part1, part2] = aoc23::day1::solve(input);
+  REQUIRE(part1 == 55621);
+  REQUIRE(part2 == 53592);
 }

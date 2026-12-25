@@ -16,11 +16,11 @@ solve(const Input& input)
     return f(r1, r2) || f(r2, r1);
   };
 
-  auto areExclusive = [](const Range& r1, const Range& r2) {
+  auto const areExclusive = [](const Range& r1, const Range& r2) {
     return r1.second < r2.first || r2.second < r1.first;
   };
 
-  auto solveInternal = [&input](auto f) {
+  auto const solveInternal = [&input](auto f) {
     return std::ranges::count_if(
       input, [f](const Pair& p) { return f(p.first, p.second); });
   };

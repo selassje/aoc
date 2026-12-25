@@ -40,7 +40,7 @@ parseInput(const Input& input)
   for (std::size_t y = 0; y < input.size(); ++y) {
     const auto& line = input.at(y);
     std::optional<std::size_t> startX = std::nullopt;
-    auto getValue = [&](const std::size_t endX) -> Number {
+    auto const getValue = [&](const std::size_t endX) -> Number {
       const auto subStr = line.substr(*startX, endX - *startX + 1);
       const auto value = std::strtoull(subStr.c_str(), nullptr, 10);
       return { { *startX, y }, endX, value };
@@ -74,7 +74,7 @@ solve(const Input& input)
   const auto width = input.at(0).size();
 
   std::size_t part1 = 0;
-  auto getSymbol = [&](const Position& position) {
+  auto const getSymbol = [&](const Position& position) {
     if (position.x >= width || position.y >= height) {
       return '.';
     }
@@ -87,7 +87,7 @@ solve(const Input& input)
     const auto& endX = number.endX;
     std::vector<Position> adjacent = {
       { startX - 1, y },     { endX + 1, y },     { startX - 1, y - 1 },
-      { startX - 1, y + 1 }, { endX + 1, y - 1 }, { endX + 1, y + 1 }
+      { startX - 1, y + 1 }, { endX + 1, y - 1 }, { endX + 1, y + 1 },
     };
 
     for (auto x = startX; x <= endX; ++x) {

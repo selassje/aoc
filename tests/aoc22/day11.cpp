@@ -26,7 +26,7 @@ readInput(const std::string_view path)
   Input input{};
 
   std::vector<std::string> words{};
-  auto split = [&words](auto& iss) {
+  auto const split = [&words](auto& iss) {
     words.clear();
     std::copy(std::istream_iterator<std::string>(iss),
               std::istream_iterator<std::string>(),
@@ -56,7 +56,7 @@ readInput(const std::string_view path)
       }
 
     } else if (words.at(0) == "Operation:") {
-      auto getOperand =
+      auto const getOperand =
         [&toULL](const std::string& word) -> aoc22::day11::Operand {
         if (word == "old") {
           return aoc22::day11::Old{};
@@ -84,17 +84,17 @@ readInput(const std::string_view path)
 TEST_CASE("Day11 Example", "[Day11]")
 {
   const auto input = readInput(inputs::day11::EXAMPLE);
-  const auto& [part_1, part_2] = aoc22::day11::solve(input);
-  REQUIRE(part_1 == 10605);
-  REQUIRE(part_2 == 2713310158);
+  const auto& [part1, part2] = aoc22::day11::solve(input);
+  REQUIRE(part1 == 10605);
+  REQUIRE(part2 == 2713310158);
 }
 
 TEST_CASE("Day11 Input", "[Day11]")
 {
   const auto input = readInput(inputs::day11::INPUT);
-  const auto& [part_1, part_2] = aoc22::day11::solve(input);
-  REQUIRE(part_1 == 61005);
-  REQUIRE(part_2 == 20567144694);
+  const auto& [part1, part2] = aoc22::day11::solve(input);
+  REQUIRE(part1 == 61005);
+  REQUIRE(part2 == 20567144694);
 }
 
 #ifdef ENABLE_FUZZ_TESTS

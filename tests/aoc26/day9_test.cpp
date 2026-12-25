@@ -67,8 +67,10 @@ TEST_CASE("Aoc26 Day9 Parsing", "[AoC26_Day9]")
 
 TEST_CASE("Aoc26 Day9 Example", "[AoC26_Day9]")
 {
-  const auto [part1, _] = aoc26::day9::solve(readInput(inputs::day9::EXAMPLE));
+  const auto [part1, part2] =
+    aoc26::day9::solve(readInput(inputs::day9::EXAMPLE));
   REQUIRE(part1 == 290521);
+  REQUIRE(part2 == 662985);
 }
 
 TEST_CASE("Aoc26 Day9 Example 2", "[AoC26_Day9]")
@@ -80,9 +82,10 @@ TEST_CASE("Aoc26 Day9 Example 2", "[AoC26_Day9]")
 
 TEST_CASE("Aoc26 Day9 Example 3", "[AoC26_Day9]")
 {
-  const auto [part1, _] =
+  const auto [part1, part2] =
     aoc26::day9::solve(readInput(inputs::day9::EXAMPLE_3));
   REQUIRE(part1 == 1853455);
+  REQUIRE(part2 == 2663193);
 }
 
 TEST_CASE("Aoc26 Day9 Input Parsing", "[AoC26_Day9]")
@@ -96,6 +99,8 @@ TEST_CASE("Aoc26 Day9 Input Parsing", "[AoC26_Day9]")
 
 TEST_CASE("Aoc26 Day9 Input", "[AoC26_Day9]")
 {
-  const auto [part1, _] = aoc26::day9::solve(readInput(inputs::day9::INPUT));
+  const auto [part1, part2] =
+    aoc26::day9::solve(readInput(inputs::day9::INPUT));
   REQUIRE(part1 == 7949369805);
+  REQUIRE(part2 == 8699156735);
 }

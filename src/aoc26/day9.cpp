@@ -3,6 +3,7 @@ module aoc26.day9;
 import std;
 import aoc.matrix;
 
+using aoc::matrix::Dimension;
 using aoc::matrix::Matrix;
 using aoc::matrix::Point;
 using aoc26::day9::Input;
@@ -122,9 +123,9 @@ connectingIn(Direction direction, bool connected)
 }
 
 std::optional<Point>
-neighbour(const Matrix<Candidates>& grid, Point point, Direction direction)
+neighbour(Dimension dimension, Point point, Direction direction)
 {
-  const auto [cols, rows] = grid.dimension();
+  const auto [cols, rows] = dimension;
   switch (direction) {
     case Direction::Up:
       return point.y == 0 ? std::nullopt
@@ -150,7 +151,7 @@ neighbour(const Matrix<Candidates>& grid, Point point, Direction direction)
 std::optional<bool>
 mustConnect(const Matrix<Candidates>& grid, Point point, Direction direction)
 {
-  const auto next = neighbour(grid, point, direction);
+  const auto next = neighbour(grid.dimension(), point, direction);
   if (!next) {
     return false;
   }
@@ -214,6 +215,290 @@ printTime(const Matrix<Candidates>& grid)
   return total;
 }
 
+// Part 2 works on the links between neighbouring traces: each trace needs
+// exactly two links on, and the links on must form a single loop through
+// every trace.
+enum class Link : std::uint8_t
+{
+  Unknown,
+  On,
+  Off,
+};
+
+struct Cell
+{
+  Point point;
+  // Index into the links, per Direction; nullopt at the board edge and next
+  // to obstructions.
+  std::array<std::optional<std::size_t>, DIRECTIONS.size()> links;
+};
+
+struct LinkEnds
+{
+  std::size_t first;
+  std::size_t second;
+};
+
+struct Board
+{
+  Dimension dimension;
+  std::vector<Cell> cells;
+  std::vector<LinkEnds> ends;
+  std::vector<Link> links;
+};
+
+class DisjointSets
+{
+public:
+  explicit DisjointSets(std::size_t count)
+    : m_parent(std::views::iota(std::size_t{ 0 }, count) |
+               std::ranges::to<std::vector>())
+    , m_size(count, 1)
+  {
+  }
+
+  std::size_t find(std::size_t i)
+  {
+    while (m_parent.at(i) != i) {
+      m_parent.at(i) = m_parent.at(m_parent.at(i));
+      i = m_parent.at(i);
+    }
+    return i;
+  }
+
+  // Returns false if a and b were already in the same set.
+  bool unite(std::size_t a, std::size_t b)
+  {
+    a = find(a);
+    b = find(b);
+    if (a == b) {
+      return false;
+    }
+    if (m_size.at(a) < m_size.at(b)) {
+      std::swap(a, b);
+    }
+    m_parent.at(b) = a;
+    m_size.at(a) += m_size.at(b);
+    return true;
+  }
+
+  std::size_t sizeOf(std::size_t i) { return m_size.at(find(i)); }
+
+private:
+  std::vector<std::size_t> m_parent;
+  std::vector<std::size_t> m_size;
+};
+
+const Shape&
+shapeOf(Tile tile)
+{
+  const auto* const shape = std::ranges::find(SHAPES, tile, &Shape::tile);
+  if (shape == SHAPES.end()) {
+    throw std::invalid_argument("Tile is not a trace");
+  }
+  return *shape;
+}
+
+auto&
+linkIn(Cell& cell, Direction direction)
+{
+  return cell.links.at(std::to_underlying(direction));
+}
+
+const auto&
+linkIn(const Cell& cell, Direction direction)
+{
+  return cell.links.at(std::to_underlying(direction));
+}
+
+Board
+buildBoard(const Input& input)
+{
+  const Dimension dimension{
+    .cols = input.front().size(),
+    .rows = input.size(),
+  };
+  Board board{ .dimension = dimension, .cells = {}, .ends = {}, .links = {} };
+
+  Matrix<std::optional<std::size_t>> cellAt{ dimension, std::nullopt };
+  for (std::size_t y = 0; y < dimension.rows; ++y) {
+    for (std::size_t x = 0; x < dimension.cols; ++x) {
+      if (input.at(y).at(x) != Tile::Obstruction) {
+        cellAt[x, y] = board.cells.size();
+        board.cells.push_back(Cell{ .point = { x, y }, .links = {} });
+      }
+    }
+  }
+
+  for (std::size_t i = 0; i < board.cells.size(); ++i) {
+    for (const auto direction : { Direction::Right, Direction::Down }) {
+      const auto next =
+        neighbour(dimension, board.cells.at(i).point, direction);
+      if (!next) {
+        continue;
+      }
+      const auto neighbourCell = cellAt[*next];
+      if (!neighbourCell) {
+        continue;
+      }
+      const auto j = *neighbourCell;
+      linkIn(board.cells.at(i), direction) = board.ends.size();
+      linkIn(board.cells.at(j), opposite(direction)) = board.ends.size();
+      board.ends.push_back({ .first = i, .second = j });
+    }
+  }
+  board.links.assign(board.ends.size(), Link::Unknown);
+
+  for (const auto& cell : board.cells) {
+    const auto tile = input.at(cell.point.y).at(cell.point.x);
+    if (tile == Tile::Damaged) {
+      continue;
+    }
+    const auto& shape = shapeOf(tile);
+    for (const auto direction : DIRECTIONS) {
+      const auto wanted = shape.connects(direction) ? Link::On : Link::Off;
+      const auto& link = linkIn(cell, direction);
+      if (!link) {
+        if (wanted == Link::On) {
+          throw std::runtime_error("Trace connects to nothing");
+        }
+        continue;
+      }
+      auto& state = board.links.at(*link);
+      if (state != Link::Unknown && state != wanted) {
+        throw std::runtime_error("Traces disagree about a link");
+      }
+      state = wanted;
+    }
+  }
+  return board;
+}
+
+// Turns links off next to traces that already have two, and on where a
+// trace has only two possible links left. Returns false on a contradiction.
+bool
+settleDegrees(const Board& board, std::vector<Link>& links, bool& changed)
+{
+  for (const auto& cell : board.cells) {
+    std::size_t on = 0;
+    std::size_t unknown = 0;
+    for (const auto& link : cell.links) {
+      if (!link) {
+        continue;
+      }
+      if (links.at(*link) == Link::On) {
+        ++on;
+      } else if (links.at(*link) == Link::Unknown) {
+        ++unknown;
+      }
+    }
+    if (on > 2 || on + unknown < 2) {
+      return false;
+    }
+    if (unknown == 0 || (on < 2 && on + unknown > 2)) {
+      continue;
+    }
+    const auto settled = on == 2 ? Link::Off : Link::On;
+    for (const auto& link : cell.links) {
+      if (link && links.at(*link) == Link::Unknown) {
+        links.at(*link) = settled;
+        changed = true;
+      }
+    }
+  }
+  return true;
+}
+
+// Turns off every link that would close a loop not covering every trace.
+// Returns false if the links on already close such a loop.
+bool
+preventSmallLoops(const Board& board, std::vector<Link>& links, bool& changed)
+{
+  const auto count = board.cells.size();
+  DisjointSets pieces{ count };
+  for (const auto& [state, ends] : std::views::zip(links, board.ends)) {
+    if (state == Link::On && !pieces.unite(ends.first, ends.second) &&
+        pieces.sizeOf(ends.first) != count) {
+      return false;
+    }
+  }
+  for (auto&& [state, ends] : std::views::zip(links, board.ends)) {
+    if (state == Link::Unknown &&
+        pieces.find(ends.first) == pieces.find(ends.second) &&
+        pieces.sizeOf(ends.first) != count) {
+      state = Link::Off;
+      changed = true;
+    }
+  }
+  return true;
+}
+
+bool
+propagate(const Board& board, std::vector<Link>& links)
+{
+  bool changed = true;
+  while (changed) {
+    changed = false;
+    if (!settleDegrees(board, links, changed) ||
+        !preventSmallLoops(board, links, changed)) {
+      return false;
+    }
+  }
+  return true;
+}
+
+// Deduces what it can, then guesses an unknown link and backtracks on a
+// contradiction. On success links holds the solved loop.
+bool
+search(const Board& board, std::vector<Link>& links)
+{
+  if (!propagate(board, links)) {
+    return false;
+  }
+  const auto unknown = std::ranges::find(links, Link::Unknown);
+  if (unknown == links.end()) {
+    return true;
+  }
+  const auto index = static_cast<std::size_t>(unknown - links.begin());
+  for (const auto guess : { Link::On, Link::Off }) {
+    auto attempt = links;
+    attempt.at(index) = guess;
+    if (search(board, attempt)) {
+      links = std::move(attempt);
+      return true;
+    }
+  }
+  return false;
+}
+
+// The single shape each trace takes with the given links.
+Matrix<Candidates>
+shapesOf(const Board& board, const std::vector<Link>& links)
+{
+  Matrix<Candidates> grid{ board.dimension, Candidates{} };
+  for (const auto& cell : board.cells) {
+    auto shape = Candidates{}.set();
+    for (const auto direction : DIRECTIONS) {
+      const auto& link = linkIn(cell, direction);
+      const bool on = link && links.at(*link) == Link::On;
+      shape &= connectingIn(direction, on);
+    }
+    grid[cell.point] = shape;
+  }
+  return grid;
+}
+
+std::uint64_t
+repairedPrintTime(const Input& input)
+{
+  const auto board = buildBoard(input);
+  auto links = board.links;
+  if (!search(board, links)) {
+    throw std::runtime_error("No single loop through every trace");
+  }
+  return printTime(shapesOf(board, links));
+}
+
 }
 
 namespace aoc26::day9 {
@@ -223,7 +508,7 @@ solve(const Input& input)
 {
   auto grid = Matrix<Candidates>{ input, initialCandidates };
   deduce(grid);
-  return { .part1 = printTime(grid), .part2 = 0 };
+  return { .part1 = printTime(grid), .part2 = repairedPrintTime(input) };
 }
 
 }

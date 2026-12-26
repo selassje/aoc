@@ -93,3 +93,9 @@ TEST_CASE("Aoc26 Day10 Input Parsing", "[AoC26_Day10]")
     return countTiles(region, Tile::Robot) == countTiles(region, Tile::Shelter);
   }));
 }
+
+TEST_CASE("Aoc26 Day10 Input", "[AoC26_Day10]")
+{
+  const auto [part1, _] = aoc26::day10::solve(readInput(inputs::day10::INPUT));
+  REQUIRE(part1 == 45237104640);
+}

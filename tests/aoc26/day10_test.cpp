@@ -80,9 +80,10 @@ TEST_CASE("Aoc26 Day10 Parsing", "[AoC26_Day10]")
 
 TEST_CASE("Aoc26 Day10 Example", "[AoC26_Day10]")
 {
-  const auto [part1, _] =
+  const auto [part1, part2] =
     aoc26::day10::solve(readInput(inputs::day10::EXAMPLE));
   REQUIRE(part1 == 48384);
+  REQUIRE(part2 == 11424);
 }
 
 TEST_CASE("Aoc26 Day10 Input Parsing", "[AoC26_Day10]")
@@ -96,6 +97,8 @@ TEST_CASE("Aoc26 Day10 Input Parsing", "[AoC26_Day10]")
 
 TEST_CASE("Aoc26 Day10 Input", "[AoC26_Day10]")
 {
-  const auto [part1, _] = aoc26::day10::solve(readInput(inputs::day10::INPUT));
+  const auto [part1, part2] =
+    aoc26::day10::solve(readInput(inputs::day10::INPUT));
   REQUIRE(part1 == 45237104640);
+  REQUIRE(part2 == 949939200);
 }

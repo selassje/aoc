@@ -147,7 +147,7 @@
       "inherits" : "dev_ninja_gcc",
       "cacheVariables": {
         "CMAKE_BUILD_TYPE":"Release",
-        "ENABLE_TESTS":"OFF"
+        "ENABLE_TESTS":"ON"
       },
       "binaryDir": "${sourceDir}/builds/rel_ninja_gcc"
     },
@@ -242,6 +242,11 @@
       "name": "dev_ninja_gcc",
       "inherits": "default",
       "configurePreset" : "dev_ninja_gcc"
+    },
+    {
+      "name": "rel_ninja_gcc",
+      "inherits": "default",
+      "configurePreset" : "rel_ninja_gcc"
     },
     {
       "name": "dev_vs_msvc",

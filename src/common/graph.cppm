@@ -136,7 +136,7 @@ public:
         const std::uint64_t altDistance =
           distances.at(currentVertex) + edge.weight;
         if (altDistance < distances[edge.dstIndex]) {
-          queue.erase(currentVertex);
+          queue.erase(edge.dstIndex);
           distances[edge.dstIndex] = altDistance;
           queue.insert(edge.dstIndex);
         }

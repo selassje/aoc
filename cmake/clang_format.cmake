@@ -7,6 +7,7 @@ file(
   ${CMAKE_SOURCE_DIR}/src/common/*
   ${CMAKE_SOURCE_DIR}/tests/*.hpp
   ${CMAKE_SOURCE_DIR}/tests/*.cpp
+  ${CMAKE_SOURCE_DIR}/tests/common/*.cpp
   ${CMAKE_SOURCE_DIR}/tests/aoc*/*.cpp)
 
 if("${ALL_CXX_SOURCE_FILES}" STREQUAL "")

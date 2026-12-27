@@ -77,6 +77,47 @@ function(configure_tests YEAR)
   endforeach()
 endfunction()
 
+# The common modules are private to the aoc library, so their tests compile them
+# directly.
+function(configure_common_tests)
+  set(COMMON ${CMAKE_SOURCE_DIR}/src/common)
+  file(GLOB SOURCE_FILES common/*.cpp)
+  file(GLOB MODULE_FILES ${COMMON}/*.cppm)
+  set(TEST_NAME common_tests)
+  add_executable(${TEST_NAME})
+
+  setup_compiler_warnings(${TEST_NAME})
+  setup_sanitizers(${TEST_NAME})
+  setup_std_lib(${TEST_NAME})
+  setup_clang_tidy(${TEST_NAME})
+  setup_msvc_analysis(${TEST_NAME})
+  setup_tests_flags(${TEST_NAME})
+  setup_coverage_report_flags(${TEST_NAME})
+
+  target_sources(
+    ${TEST_NAME}
+    PRIVATE main.cpp
+    PRIVATE ${SOURCE_FILES}
+    PRIVATE FILE_SET
+            private_modules
+            TYPE
+            CXX_MODULES
+            BASE_DIRS
+            ${COMMON}
+            FILES
+            ${MODULE_FILES})
+
+  target_link_libraries(${TEST_NAME} PRIVATE Catch2)
+
+  if(ENABLE_FUZZ_TESTS)
+    link_fuzztest(${TEST_NAME})
+  endif()
+
+  add_test(NAME ${TEST_NAME} COMMAND ${TEST_NAME})
+  setup_coverate_report_env(${TEST_NAME})
+endfunction()
+
+configure_common_tests()
 configure_tests(22)
 configure_tests(23)
 configure_tests(24)

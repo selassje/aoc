@@ -108,7 +108,7 @@ countEnergized(const Input& input, const Beam& start)
 
   std::vector<Beam> beams{ start };
   while (!beams.empty()) {
-    const auto beam = beams.back();
+    const Beam beam = beams.back();
     beams.pop_back();
     if (beam.x >= width || beam.y >= height) {
       continue;

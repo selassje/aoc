@@ -57,7 +57,7 @@ findLeastHeatLoss(const Input& input, const RunLimits& limits)
   }
 
   while (!queue.empty()) {
-    const auto state = queue.top();
+    const State state = queue.top();
     queue.pop();
     if (state.x == width - 1 && state.y == height - 1) {
       return state.heatLoss;

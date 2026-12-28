@@ -106,7 +106,8 @@ findTrails(const Input& input)
       while (!isBlocked && !indices.contains(current)) {
         // Going up a slope leaves only the way back.
         auto next = findNextTiles(input, current);
-        std::erase(next, previous);
+        std::erase_if(next,
+                      [&](const Position& tile) { return tile == previous; });
         isBlocked = next.empty();
         if (!isBlocked) {
           previous = std::exchange(current, next.front());
